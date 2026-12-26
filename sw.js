@@ -1,6 +1,6 @@
 // Keeps the app working offline. The page is network first, so updates arrive.
-const CACHE = 'card-quest-3', PICS = 'card-pictures', PIC_HOST = 'https://images.pokemontcg.io', MAX_PICS = 240;
-const FILES = ['./', 'manifest.webmanifest', 'fonts/NanumSquareRoundR.woff2', 'fonts/NanumSquareRoundB.woff2', 'icons/fig-192.png', 'icons/fig-512.png'];
+const CACHE = 'card-quest-4', PICS = 'card-pictures', PIC_HOST = 'https://images.pokemontcg.io', MAX_PICS = 240;
+const FILES = ['./', 'manifest.webmanifest', 'fonts/NanumSquareRoundR.woff2', 'fonts/NanumSquareRoundB.woff2', 'icons/fig-half-192.png', 'icons/fig-half-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('card-quest-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
