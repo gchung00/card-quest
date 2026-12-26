@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Card Quest</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="preconnect" href="https://images.pokemontcg.io" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--bg:#f7f5f0;--cell:#fff;--ink:#111;--sub:#6b675f;--line:#e4e0d6;--fill:#edeae2;--tint:#111;--on:#fff;--red:#a3161f;--redbg:#fff;--gold:#b08a3c;--green:#1d4a34;--bar:rgba(255,255,255,.9);
+--s1:0 0 0 1px rgba(66,50,16,.035),0 1px 2px rgba(66,50,16,.05),0 6px 14px -6px rgba(66,50,16,.1);
+--s2:0 0 0 1px rgba(66,50,16,.03),0 1px 2px rgba(66,50,16,.04),0 8px 16px -8px rgba(66,50,16,.09),0 28px 48px -24px rgba(66,50,16,.2);
+--s3:0 0 0 1px rgba(66,50,16,.05),0 2px 6px rgba(66,50,16,.06),0 16px 32px -10px rgba(66,50,16,.24);
+--press:.18s cubic-bezier(.2,.8,.3,1);
+--num:"Bodoni Moda",Didot,"Noto Serif KR",serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(#fcfbf8,#f2efe7) fixed var(--bg);min-height:100dvh;color:var(--ink);font:400 1.0625rem/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,Roboto,"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none}
+button{transition:transform var(--press),box-shadow var(--press),background-color .2s,color .2s}button:active{transform:scale(.97)}.cell button:active,#logb:active{transform:none;opacity:.6}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+[hidden]{display:none!important}
+header,main{max-width:880px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:4px;padding-top:10px;min-height:60px}
+header h1{flex:1;font:600 1.5rem/1.15 var(--num);letter-spacing:.01em}
+header .ib{background:var(--cell);box-shadow:var(--s1)}
+.ib{width:44px;height:44px;display:grid;place-items:center;color:var(--tint);padding:0;border-radius:50%;flex:none}
+.ib svg{width:24px;height:24px}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+#hero{display:flex;flex-direction:column;gap:12px}
+.pts{display:flex;flex-direction:column;justify-content:center;padding:22px 20px;background:linear-gradient(#fff,#fffefb);border-radius:26px;box-shadow:var(--s2)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.slot{position:relative;width:min(25vw,112px);flex:none;aspect-ratio:733/1024;perspective:900px;padding:0;border-radius:8px;display:block}
+.tilt{position:absolute;inset:0;border-radius:4.8%/3.45%;background:linear-gradient(160deg,#fff,#ece8df);box-shadow:inset 0 0 0 1px #ddd7ca,0 1px 2px rgba(40,30,10,.14),0 6px 12px -4px rgba(40,30,10,.2),0 20px 30px -14px rgba(40,30,10,.42);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s;display:grid;place-items:center;overflow:hidden}
+#card{position:absolute;inset:0;transition:opacity .7s}#card img{display:block;width:100%;height:100%;object-fit:cover}
+.foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(255,120,190,.5) 40%,rgba(255,240,140,.5) 47%,rgba(130,255,210,.5) 54%,rgba(130,170,255,.5) 61%,transparent 74%);background-size:260% 100%;background-position:var(--fx,38%) 0}
+.hint{color:var(--sub);font-size:.8125rem;font-weight:600;line-height:1.35;padding:0 6px;text-align:center;position:relative;word-break:keep-all;white-space:pre-line}
+.score{min-width:0}.score span{display:block;color:var(--sub);font-size:1.0625rem;font-weight:600}
+.score b{display:block;font:600 min(42vw,24dvh,11rem)/.98 var(--num);letter-spacing:-.035em;margin-left:-.03em;font-variant-numeric:lining-nums}.score b.l{font-size:min(29vw,24dvh,8rem);line-height:1.2}
+.track{position:relative;height:16px;border-radius:8px;background:#ebe7dd;display:flex;overflow:hidden;margin-top:20px}.track::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 1px 3px rgba(50,38,10,.2),inset 0 0 0 1px rgba(50,38,10,.03);pointer-events:none}
+.track i{height:100%;background:linear-gradient(#2f6b50,#1d4a34 70%);transition:width .5s}.track i:first-child{background:linear-gradient(#cfaa5c,#a88135 70%)}
+.marks{position:relative;height:32px;font-size:.875rem;color:var(--sub);font-weight:600}
+.marks span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}.marks span:last-child{transform:none;right:0}
+.marks span::before{content:"";position:absolute;left:50%;top:-22px;height:16px;border-left:2px solid #fff}.marks span:last-child::before{display:none}
+.say{margin-top:10px}.say h2{text-wrap:balance;font-size:min(1.375rem,5.5vw);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.say p{color:var(--sub);margin-top:3px;font-size:1rem}
+.grp{background:var(--cell);border-radius:18px;overflow:hidden;box-shadow:var(--s1);transition:box-shadow .2s}.pair:focus-within{box-shadow:0 0 0 2px var(--green),0 10px 22px -10px rgba(29,74,52,.4)}.pair input:focus{outline:0}
+.cap{font-size:1.25rem;font-weight:700;margin:28px 0 9px;letter-spacing:-.01em}
+.cell{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;position:relative}
+.pair{display:grid;grid-template-columns:2fr 3fr}.pair .cell{padding:4px 14px;gap:8px}.pair .cell>label{flex:none}.pair .cell+.cell::before{left:0;top:10px;bottom:10px;right:auto;border:0;border-left:1px solid var(--line)}
+#logb{display:flex;align-items:center;width:100%;min-height:50px;padding:0 14px 0 16px;font-weight:600;text-align:left;margin-top:10px;background:var(--cell);border-radius:18px;box-shadow:var(--s1)}#logb span{flex:1}#logb b{color:var(--sub);font-weight:600}#logb svg{width:18px;height:18px;color:var(--sub);margin-left:4px}
+.cell+.cell::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:1px solid var(--line)}
+.cell>label,.cell>span{flex:1;line-height:1.3}
+.cell small{display:block;color:var(--sub);font-size:.875rem;margin-top:1px}
+.cell b{font-weight:600;font-variant-numeric:tabular-nums}
+.cell b.m{color:var(--red)}
+.cell .ib{margin-right:-12px;color:var(--sub)}.cell .ib svg{width:20px;height:20px}
+.cell input:not([type=checkbox]){flex:1.5;border:0;background:none;text-align:right;min-height:44px;padding:0;outline-offset:-1px;border-radius:6px}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
+#amt{font:600 1.75rem/1.2 var(--num);font-variant-numeric:lining-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn{min-height:52px;border-radius:18px;padding:10px 14px;font-weight:600;background:var(--fill);color:var(--tint);width:100%;line-height:1.2}
+.btn.p{background:linear-gradient(#2b2a28,#0f0f0e);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(20,16,6,.3),0 12px 22px -10px rgba(20,16,6,.55)}.btn.d{background:var(--cell);color:var(--red);box-shadow:var(--s1)}.btn:active:not(:disabled){box-shadow:0 1px 2px rgba(20,16,6,.2)}.btn:disabled{opacity:1;background:#e9e5db;color:#77726a;box-shadow:none}
+.none{padding:15px 16px;color:var(--sub)}
+#past{display:flex;align-items:center;gap:10px;background:var(--cell);border-radius:22px;padding:6px 6px 6px 16px;margin-bottom:10px;font-weight:600;box-shadow:var(--s1)}#past span{flex:1}
+#past .btn{width:auto;min-height:44px}
+#net{background:var(--cell);box-shadow:var(--s1);border-radius:18px;padding:12px 16px;margin-bottom:12px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--s3);z-index:5}
+nav button{min-height:50px;border-radius:27px;font-size:.75rem;font-weight:600;color:#6f6a60;display:grid;place-items:center;align-content:center;gap:1px;padding:0}
+nav svg{width:24px;height:24px}nav button[aria-current]{color:var(--green);background:#e6ece5}
+.wk{display:flex;align-items:center}.wk .cap{flex:1}.wk .ib{margin-top:20px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:16px 14px 12px}
+.bars button{padding:0;border-radius:9px;font-size:.8125rem;color:var(--sub);line-height:1.35;font-weight:600}
+.bars strong{display:block;color:var(--ink);font:600 1.1875rem/1.3 var(--num);font-variant-numeric:lining-nums}
+.bars i{display:flex;align-items:flex-end;height:120px;background:#eeebe2;border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(50,38,10,.12);margin:4px 0 6px}
+.bars i::before{content:"";width:100%;height:var(--h);border-radius:9px;background:linear-gradient(#2f6b50,#1d4a34)}.bars .won i::before{background:linear-gradient(#d0ac60,#a88135)}
+.bars .won em{color:var(--ink)}.bars em{font-style:normal;display:block;min-height:1.35em}
+.foot{color:var(--sub);font-size:.875rem;margin:8px 16px 0}
+.sec{font-size:.9375rem;font-weight:600;color:var(--sub);margin:20px 16px 7px}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 12px;margin-top:16px}
+.alb button{align-self:start;padding:0;font-size:.875rem;font-weight:600;text-align:left;line-height:1.3}
+.alb img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:4.8%/3.45%;background:var(--fill);box-shadow:0 1px 2px rgba(40,30,10,.14),0 5px 10px -4px rgba(40,30,10,.18),0 16px 24px -14px rgba(40,30,10,.42)}
+.alb span{display:block}.alb small{display:block;font-size:.8125rem;color:var(--sub);font-weight:400}
+dialog{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:calc(100dvh - 28px);margin:auto auto 0;border-radius:28px 28px 0 0;box-shadow:0 -12px 48px rgba(20,16,6,.22);background-color:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(24,22,16,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog[open]{animation:up .3s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.bh{display:flex;align-items:center;position:sticky;top:0;background:var(--bg);z-index:2;padding:10px 6px 8px 16px}
+.bh h2{flex:1;font-size:1.25rem}.bh button,.link{color:var(--tint);font-weight:600;min-height:44px;padding:0 12px}
+.bd{padding:0 16px max(28px,env(safe-area-inset-bottom))}
+.st{display:flex;align-items:center;background:var(--fill);border-radius:10px;flex:none}
+.st button{width:44px;height:44px;font-size:1.375rem;padding:0;color:var(--tint)}
+.cell .st input:not([type=checkbox]){width:48px;flex:none;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+input[role=switch]{appearance:none;flex:none;width:52px;height:32px;border-radius:16px;background:#8d8472;margin:6px 0;position:relative;transition:background .2s;cursor:pointer}
+input[role=switch]::before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2),0 3px 7px rgba(0,0,0,.2);transition:transform .2s}
+input[role=switch]:checked{background:var(--green)}input[role=switch]:checked::before{transform:translateX(20px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:10px;padding:3px;flex:none}
+.seg button{min-height:40px;padding:0 16px;border-radius:8px;font-weight:600}.seg [aria-pressed=true]{background:var(--cell);box-shadow:0 1px 2px rgba(40,30,10,.12),0 3px 8px -2px rgba(40,30,10,.2)}
+textarea{width:100%;border:0;background:none;padding:12px 16px;display:block;resize:vertical}
+#show{text-align:center}.vc{width:min(290px,72vw);margin:0 auto 18px;filter:drop-shadow(0 2px 3px rgba(40,30,10,.16)) drop-shadow(0 22px 24px rgba(40,30,10,.3))}.vc img{display:block;width:100%;height:auto;border-radius:4.8%/3.45%}
+#party{text-align:center}#party .bd{padding-top:30px}
+#party .vc{animation:turn .9s cubic-bezier(.2,.9,.3,1.1)}@keyframes turn{from{transform:perspective(900px) rotateY(180deg) scale(.6)}}
+#party h2{font-size:1.75rem;letter-spacing:-.02em}#party p{margin:6px 0 20px;color:var(--sub)}
+#toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:#14120f;color:#fff;border-radius:26px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;min-height:52px;width:max-content;max-width:calc(100vw - 32px);z-index:9;line-height:1.25;box-shadow:0 2px 6px rgba(20,16,6,.2),0 18px 36px -10px rgba(20,16,6,.5)}
+#toast button{color:#e6c583;font-weight:600;min-height:44px;padding:0 12px;flex:none}
+@media(max-width:759px){
+body[data-tab="0"]{height:100dvh;display:flex;flex-direction:column}
+body[data-tab="0"] header{width:100%;flex:none;min-height:52px;padding-top:6px}
+body[data-tab="0"] main{flex:1;width:100%;display:flex;flex-direction:column;padding-bottom:calc(74px + max(10px,env(safe-area-inset-bottom)))}
+#v0:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+#hero{flex:1;min-height:0;padding-top:8px}#hero>*{flex:none}#hero .pts{flex:1 1 0;min-height:0}
+@media(max-height:700px){#hero{padding-top:6px}body[data-tab="0"] main{padding-bottom:calc(68px + max(10px,env(safe-area-inset-bottom)))}#hero{gap:8px}#hero .pts{padding:8px 16px}.track{margin-top:6px}.marks{height:26px}.say{margin-top:0}.say h2{font-size:1.1875rem}.say p{margin-top:0;font-size:.9375rem}.score b{font-size:min(38vw,18dvh)}.open .marks{display:none}.open .score b{font-size:min(30vw,15dvh)}.open .slot{width:60px}.open .say{margin-top:6px}.two{margin-top:8px}.btn,#play{min-height:48px}#logb{margin-top:8px;min-height:46px}nav button{min-height:46px}}}
+@media(min-width:760px){#v0{max-width:560px;margin:auto}#hero{gap:18px;padding:18px 0}main{padding-top:16px}
+dialog{margin:auto;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1 id="title">Card Quest</h1><button class="ib" id="lock" hidden></button>
+<button class="ib" id="gear" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+<main>
+<div id="net" role="status" hidden></div>
+<section id="v0"><div id="past" hidden><span></span><button class="btn" id="back" data-ko="오늘로" data-en="Today"></button></div>
+<div id="hero"><div class="pts"><div class="top"><div class="score"><span id="of"></span><b id="num">0</b></div>
+<button class="slot" id="slot"><span class="tilt"><span class="hint" id="hint"></span><span id="card" aria-hidden="true"></span><span class="foil" id="foil"></span></span></button></div><div class="track" aria-hidden="true"><i id="t1"></i><i id="t2"></i></div><div class="marks" id="marks" aria-hidden="true"></div>
+<div class="say" aria-live="polite"><h2 id="h"></h2><p id="p"></p></div></div>
+<button class="btn p" id="play" hidden></button>
+<form id="entry" autocomplete="off"><div class="grp pair">
+<div class="cell"><label for="amt" data-ko="점수" data-en="Points"></label><input id="amt" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="0"></div>
+<div class="cell"><label for="why" data-ko="이유" data-en="Reason"></label><input id="why" maxlength="60" data-phko="선택" data-phen="Optional"></div></div>
+<div class="two"><button type="button" class="btn d" id="minus"></button><button class="btn" id="plus"></button></div></form></div>
+<button id="logb"><span id="lb"></span><b id="lc"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></section>
+<section id="v1" hidden><div class="wk"><h3 class="cap" id="wt"></h3><button class="ib" id="older"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="newer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p id="tot" style="color:var(--sub);margin:-4px 0 10px"></p><div class="grp bars" id="bars"></div><p class="foot" data-ko="날짜를 누르면 그날 점수를 고칠 수 있어요." data-en="Tap a day to change its points."></p><div id="hist"></div></section>
+<section id="v2" hidden><h3 class="cap" id="ac"></h3><p data-ko="목표를 채운 날마다 그날의 카드를 받아요." data-en="Every day you reach the goal, you win that day's card." style="color:var(--sub)"></p><div class="alb" id="alb"></div></section>
+</main>
+<nav id="tabs"><button data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8.500l1.200 2.400 2.600.3-1.900 1.800.5 2.600-2.400-1.300-2.400 1.300.5-2.600-1.900-1.800 2.600-.3z" fill="currentColor" stroke="none"/></svg><span data-ko="오늘" data-en="Today"></span></button><button data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span data-ko="기록" data-en="History"></span></button><button data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.500" y="6" width="10" height="14" rx="2" transform="rotate(-8 8 13)"/><path d="M12 4.500l6.500 1.200a2 2 0 011.600 2.300L18.200 18a2 2 0 01-2.200 1.600"/></svg><span data-ko="카드" data-en="Cards"></span></button></nav>
+<div id="toast" role="status" hidden><span></span><button id="undo" data-ko="취소" data-en="Undo"></button></div>
+
+<dialog id="cfg" aria-labelledby="ct"><div class="bh"><h2 id="ct" data-ko="설정" data-en="Settings"></h2><button data-close data-ko="완료" data-en="Done"></button></div><div class="bd">
+<button class="btn p" id="inst" hidden data-ko="이 휴대폰에 앱 설치" data-en="Install on this phone"></button>
+<div class="grp" style="margin-top:6px"><div class="cell"><label for="c-name" data-ko="아이 이름" data-en="Child's name"></label><input id="c-name" maxlength="20" autocomplete="off" data-phko="이름" data-phen="Name"></div>
+<div class="cell"><label for="c-game" data-ko="게임" data-en="Game"></label><input id="c-game" maxlength="30" autocomplete="off"></div>
+<div class="cell"><span data-ko="언어" data-en="Language"></span><div class="seg" id="lang"><button data-l="ko">한국어</button><button data-l="en">English</button></div></div></div>
+<p class="sec" data-ko="목표와 이월" data-en="Goal and carry-over"></p><div class="grp"><div id="nums"></div>
+<div class="cell" style="border-top:1px solid var(--line)"><label for="c-ap" data-ko="게임을 한 날도 이월" data-en="Carry over even after playing"></label><input type="checkbox" role="switch" id="c-ap"></div></div><p class="foot" id="ex"></p>
+<p class="sec" data-ko="오늘" data-en="Today"></p><div class="grp"><div class="cell"><label for="c-so"><span data-ko="시작 점수" data-en="Starting points"></span><small id="sohint"></small></label><div class="st"><button data-so="-1">−</button><input type="number" inputmode="numeric" id="c-so" min="0"><button data-so="1">+</button></div></div></div>
+<p class="sec" data-ko="부모 PIN" data-en="Parent PIN"></p><div class="grp"><div class="cell"><label for="c-pin" data-ko="숫자 4자리" data-en="4 digits"></label><input id="c-pin" inputmode="numeric" maxlength="4" autocomplete="off" data-phko="없음" data-phen="None"></div></div><p class="foot" id="pinmsg" data-ko="PIN을 정하면 점수를 바꿀 때 물어봐요." data-en="If set, it is asked before points change."></p>
+<p class="sec" data-ko="백업" data-en="Backup"></p><div class="grp"><textarea id="rs" rows="2" aria-label="Backup" data-phko="복원하려면 백업 내용을 붙여 넣으세요" data-phen="To restore, paste a backup here"></textarea></div>
+<div class="two"><button class="btn" id="copy" data-ko="백업 복사" data-en="Copy backup"></button><button class="btn" id="restore" data-ko="복원" data-en="Restore"></button></div><p class="foot" id="bmsg" role="status"></p>
+</div></dialog>
+<dialog id="pin" aria-labelledby="pt"><div class="bh"><h2 id="pt" data-ko="부모 PIN" data-en="Parent PIN"></h2><button data-close data-ko="닫기" data-en="Cancel"></button></div><form class="bd" id="pf"><p id="pq"></p>
+<div class="grp" style="margin-top:12px"><input id="pi" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-labelledby="pq" style="width:100%;border:0;background:none;text-align:center;font-size:1.75rem;min-height:60px;outline-offset:-3px;border-radius:14px"></div><p class="foot" id="pe" role="alert" style="color:var(--red)"></p>
+<button class="btn p" style="margin-top:10px" data-ko="확인" data-en="Unlock"></button><button type="button" class="link" id="forgot" style="width:100%;margin-top:6px" data-ko="PIN을 잊었어요" data-en="Forgot PIN"></button></form></dialog>
+<dialog id="logd" aria-labelledby="lh"><div class="bh"><h2 id="lh"></h2><button data-close data-ko="닫기" data-en="Close"></button></div><div class="bd"><div class="grp" id="log"></div></div></dialog>
+<dialog id="show" aria-labelledby="sw"><div class="bh"><h2></h2><button data-close data-ko="닫기" data-en="Close"></button></div><div class="bd"><div class="vc" id="sv"></div><p id="sw" style="font-weight:600"></p></div></dialog>
+<dialog id="party" aria-labelledby="ph"><div class="bd"><div class="vc" id="pg"></div><h2 id="ph"></h2><p id="pp"></p><button class="btn p" id="now" data-ko="지금 놀기" data-en="Play now"></button><button class="link" data-close style="width:100%;margin-top:6px" data-ko="나중에" data-en="Later"></button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=(v,lo,hi,d)=>{if(v===''||v==null)return d;v=Math.round(Number(v));return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+/* ---------- dates: always the phone's local day ---------- */
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const plus=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+const fmt=(k,o)=>dt(k).toLocaleDateString(ko()?'ko-KR':'en-GB',o),long=k=>fmt(k,{weekday:'long',day:'numeric',month:'long'});
+
+/* ---------- state ---------- */
+const DEF={name:'',game:'',goal:50,from:40,max:10,show:28,ap:true,pin:'',lang:'ko'};
+let base={cfg:{},days:{}},S=base,pend=[],ready=false,view=null,week=0,tab=0,shown=null,last={},openUntil=0,day0=today();
+const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=isO(b[k])?merge(isO(o[k])?o[k]:{},b[k]):b[k];return o};
+const cfg=()=>{const c={...DEF,...S.cfg};for(const[k,lo]of[['goal',5],['from',0],['max',0],['show',0]])c[k]=num(c[k],lo,500,DEF[k]);return c};
+const ko=()=>S.cfg.lang!=='en',t=(k,e)=>ko()?k:e;
+const gameOf=c=>c.game||t('포켓몬 카드게임','the Pokémon card game');
+
+/* ---------- the rules ---------- */
+const ruleNow=()=>{const c=cfg();return{goal:c.goal,from:c.from,max:c.max,ap:c.ap}};
+// 40 or less gives 0, 41 gives 1, 45 gives 5, 50 or more gives 10
+const carry=(total,r,played)=>played&&!r.ap?0:Math.max(0,Math.min(r.max,total-r.from));
+const entries=d=>Object.entries(d?.e||{}).filter(([,e])=>e&&!e.x).map(([id,e])=>({id,...e})).sort((a,b)=>a.t-b.t);
+function compute(){
+  const T=today(),keys=Object.keys(S.days).filter(k=>isDay(k)&&k<=T).sort(),out={};
+  let k=keys[0]&&keys[0]<T?keys[0]:T,start=0;
+  for(let i=0;i<4000&&k<=T;i++,k=plus(k,1)){
+    const d=S.days[k],r=k===T||!d?.rule?ruleNow():d.rule,auto=start;
+    if(d&&d.so!=null)start=d.so;
+    let n=start;for(const e of entries(d))n=Math.max(0,n+e.p);
+    out[k]={start,auto,total:n,r,played:!!d?.played,won:n>=r.goal||!!d?.played};
+    start=carry(n,r,d?.played);
+  }
+  return out;
+}
+
+/* ---------- saving: shared store on claude.ai, this phone otherwise ---------- */
+const LS='card-quest-v1';let store;
+const apply=(s,w)=>w.k==='cfg'?{...s,cfg:merge(s.cfg,w.v)}:{...s,days:{...s.days,[w.k]:merge(s.days[w.k]||{},w.v)}};
+const local={kind:'local',
+  load(){try{const v=JSON.parse(localStorage.getItem(LS))||{};return{cfg:v.cfg||{},days:v.days||{}}}catch{return{cfg:{},days:{}}}},
+  start(){base=this.load();ready=true;got();addEventListener('storage',e=>{if(e.key===LS){base=this.load();got()}});navigator.storage?.persist?.().catch?.(()=>{})},
+  async write(w){const n=apply(this.load(),w);localStorage.setItem(LS,JSON.stringify(n));base=n}};
+const LATE=()=>net(t('저장된 점수를 아직 불러오지 못했어요. 계속 시도하고 있어요.',"Can't reach the saved points yet. Still trying."));
+const remote=db=>({kind:'remote',
+  start(){
+    let a=0,b=0;const tm=setTimeout(LATE,10000);
+    const ok=()=>{if(a&&b&&!ready){ready=true;clearTimeout(tm);net('')}got()};
+    const bad=()=>{clearTimeout(tm);ready=false;net(t('저장된 점수에 연결할 수 없어요. 앱을 닫았다가 다시 열어 주세요.','The saved points are not available. Close the app and open it again.'));render()};
+    db.doc('config/main').onSnapshot(s=>{base={...base,cfg:s.exists?s.data():{}};if(!s.metadata.fromCache)a=1;ok()},bad);
+    db.collection('days').orderBy('d','desc').limit(1000).onSnapshot(q=>{const o={};q.docs.forEach(x=>o[x.id]=x.data());base={...base,days:o};if(!q.metadata.fromCache)b=1;ok()},bad);
+  },
+  async write(w){
+    const ref=db.doc(w.k==='cfg'?'config/main':'days/'+w.k);
+    const go=async()=>{try{await ref.update(w.v)}catch(e){if(e.code!=='invalid_argument')throw e;await ref.set(w.v)}};
+    try{await go()}catch(e){if(e.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,600+Math.random()*600));await go()}
+    base=apply(base,w);
+  }});
+let q=Promise.resolve();
+function save(k,v){
+  if(!ready)return;
+  const w={k,v:k==='cfg'?v:{d:k,...v}};pend.push(w);got();
+  q=q.then(()=>store.write(w)).catch(()=>toast(t('저장하지 못했어요. 연결을 확인하고 다시 해 주세요.',"That didn't save. Check your connection and try again."))).then(()=>{pend=pend.filter(x=>x!==w);got()});
+}
+function got(){S=pend.reduce(apply,base);render()}
+const net=s=>{$('net').hidden=!s;$('net').textContent=s};
+
+/* ---------- cards: real card pictures, loaded straight from the public Pokémon TCG image service; none are stored in this app ---------- */
+const CARDS=`swsh11tg/TG29|Pikachu VMAX|H;sv2/222|Tyranitar|I;swshp/SWSH213|Lucario V|P;sv1/246|Great Tusk ex|S;swsh12pt5/160|Pikachu|H;swshp/SWSH201|Espeon V|P;swsh8/268|Mew VMAX|H;sv7/173|Terapagos ex|H;swshp/SWSH103|Blastoise VMAX|P;swsh7/209|Glaceon VMAX|H;sv6/214|Greninja ex|S;svp/34|Skeledirge ex|P;swsh12pt5gg/GG68|Origin Forme Dialga VSTAR|H;sv3pt5/200|Blastoise ex|S;swshp/SWSH102|Venusaur VMAX|P;sv8/240|Hydreigon ex|S;sv8/197|Ceruledge|I;swshp/SWSH307|Arceus VSTAR|P;sv3pt5/199|Charizard ex|S;sv8pt5/149|Vaporeon ex|S;swshp/SWSH134|Dark Sylveon V|P;swsh10/177|Origin Forme Dialga V|U;sv5/203|Iron Leaves ex|S;swshp/SWSH265|Zeraora VSTAR|P;swsh7/212|Sylveon VMAX|H;sv3pt5/169|Charmeleon|I;svp/105|Armarouge ex|P;zsv10pt5/147|Haxorus|I;sv2/261|Chien-Pao ex|S;swshp/SWSH016|Inteleon V|P;sv2/272|Skeledirge ex|H;sv2/273|Quaquaval ex|H;swshp/SWSH101|Blastoise V|P;sv9/185|N's Zoroark ex|S;swsh11tg/TG10|Snorlax|G;svp/146|Iron Crown ex|P;sv5/218|Raging Bolt ex|H;swsh10/192|Origin Forme Palkia VSTAR|H;svp/127|Walking Wake ex|P;swsh7/205|Leafeon VMAX|H;swsh10/172|Machamp V|U;swshp/SWSH203|Umbreon V|P;swsh10/210|Origin Forme Dialga VSTAR|H;sv4pt5/232|Mew ex|S;swshp/SWSH199|Lycanroc V|P;swsh9/181|Galarian Articuno V|H;sv4/260|Garchomp ex|H;swshp/SWSH064|Eternatus V|P;swsh7/214|Umbreon VMAX|H;sv8pt5/180|Terapagos ex|H;swshp/SWSH179|Flareon V|P;swsh9tg/TG29|Single Strike Urshifu VMAX|H;swsh12pt5gg/GG08|Electivire|G;swshp/SWSH148|Noivern V|P;sv2/211|Raichu|I;sv5/178|Metagross|I;swshp/SWSH015|Cinderace V|P;zsv10pt5/165|Kyurem ex|S;sv4/199|Groudon|I;swshp/SWSH200|Corviknight V|P;swsh12pt5gg/GG03|Magmortar|G;sv2/271|Meowscarada ex|H;swshp/SWSH149|Flareon V|P;sv6/173|Infernape|I;sv2/259|Chi-Yu ex|S;svp/143|Miraidon ex|P;me2/125|Mega Charizard X ex|S;sv7/155|Archaludon|I;swshp/SWSH196|Glaceon V|P;swsh7/177|Jolteon V|U;me2/100|Zacian|I;swshp/SWSH151|Jolteon V|P;swsh45sv/SV121|Eternatus V|H;sv6/215|Cornerstone Mask Ogerpon ex|S;swshp/SWSH204|Arceus V|P;swsh7/189|Umbreon V|U;sv8pt5/147|Ceruledge ex|S;swshp/SWSH267|Deoxys VMAX|P;swsh8/270|Espeon VMAX|H;swsh9tg/TG02|Vaporeon|G;swshp/SWSH083|Alakazam V|P;me1/177|Mega Venusaur ex|S;sv4/249|Iron Valiant ex|S;swshp/SWSH281|Regidrago V|P;swsh12/187|Ho-Oh V|U;swsh7/211|Sylveon VMAX|H;swshp/SWSH019|Zamazenta V|P;sv4pt5/244|Ting-Lu ex|H;swsh10/171|Machamp V|U;swshp/SWSH130|Ice Rider Calyrex V|P;sv5/208|Raging Bolt ex|S;sv8pt5/154|Iron Hands ex|S;swshp/SWSH183|Jolteon V|P;rsv10pt5/169|Hydreigon ex|S;sv5/214|Gouging Fire ex|H;svp/145|Raging Bolt ex|P;rsv10pt5/173|Reshiram ex|H;sv10/232|Cynthia's Garchomp ex|S;swshp/SWSH018|Zacian V|P;swsh35/74|Charizard VMAX|H;me1/142|Inteleon|I;swshp/SWSH108|Empoleon V|P;sv7/170|Terapagos ex|S;swsh9/165|Arceus V|U;swshp/SWSH131|Shadow Rider Calyrex V|P;swsh12/179|Hisuian Arcanine V|U;swsh12/202|Lugia VSTAR|H;svp/56|Charizard ex|P;swsh10/194|Machamp VMAX|H;sv8/203|Latios|I;swshp/SWSH306|Arceus V|P;sv9/161|Articuno|I;sv5/174|Excadrill|I;swshp/SWSH097|Dragapult VMAX|P;sv8/241|Archaludon ex|S;swsh12pt5gg/GG16|Absol|G;swshp/SWSH077|Zamazenta V|P;swsh9tg/TG01|Flareon|G;sv8pt5/161|Umbreon ex|S;svp/110|Darkrai ex|P;swsh7/191|Dragonite V|U;sv4/261|Iron Valiant ex|H;swshp/SWSH254|Origin Forme Palkia VSTAR|P;sv4/205|Yveltal|I;swsh12pt5gg/GG20|Latias|G;svp/128|Iron Leaves ex|P;sv10/239|Ethan's Ho-Oh ex|H;swsh12tg/TG29|Rayquaza VMAX|H;svp/54|Greninja ex|P;swsh12pt5gg/GG12|Deoxys|G;swsh11tg/TG08|Hisuian Arcanine|G;svp/28|Miraidon ex|P;sv5/216|Iron Crown ex|H;swsh10/167|Origin Forme Palkia V|U;svp/164|Lapras ex|P;sv10/229|Team Rocket's Moltres ex|S;swsh10/195|Hisuian Decidueye VSTAR|H;swshp/SWSH256|Origin Forme Dialga VSTAR|P;sv10/192|Blaziken|I;swsh10/198|Origin Forme Dialga VSTAR|H;swshp/SWSH252|Infernape V|P;swsh12pt5gg/GG69|Giratina VSTAR|H;swsh9/183|Galarian Moltres V|H;svp/72|Great Tusk ex|P;zsv10pt5/100|Volcarona|I;sv4/262|Roaring Moon ex|H;swshp/SWSH259|Giratina V|P;sv5/213|Iron Leaves ex|H;swsh9/176|Arceus VSTAR|H;svp/33|Meowscarada ex|P;swsh7/207|Gyarados VMAX|H;sv4/245|Garchomp ex|S;swshp/SWSH197|Glaceon VSTAR|P;sv8pt5/169|Terapagos ex|S;swsh8/266|Inteleon VMAX|H;swshp/SWSH147|Rayquaza V|P;swsh9/182|Galarian Zapdos V|H;swsh7/170|Volcarona V|U;swshp/SWSH096|Dragapult V|P;swsh7/167|Leafeon V|U;sv8/239|Latias ex|S;svp/125|Armarouge ex|P;sv9/186|Hop's Zacian ex|S;me2/130|Mega Charizard X ex|H;svp/78|Meowscarada ex|P;swsh11/213|Hisuian Zoroark VSTAR|H;swsh7/187|Lycanroc V|U;swshp/SWSH154|Dragonite V|P;sv1/244|Miraidon ex|S;sv8pt5/156|Sylveon ex|S;swshp/SWSH107|Rapid Strike Urshifu V|P;sv5/217|Iron Boulder ex|H;swsh7/171|Gyarados V|U;svp/106|Pikachu ex|P;swsh9/184|Arceus VSTAR|H;sv8pt5/179|Pikachu ex|H;swshp/SWSH236|Dragonite VSTAR|P;swsh8/271|Gengar VMAX|H;sv5/207|Iron Boulder ex|S;swshp/SWSH253|Origin Forme Palkia V|P;swsh7/179|Espeon V|U;me1/180|Mega Absol ex|S;svp/81|Skeledirge ex|P;swsh7/175|Glaceon V|U;swsh9tg/TG30|Rapid Strike Urshifu VMAX|H;svp/35|Quaquaval ex|P;sv8/247|Pikachu ex|H;swsh45sv/SV122|Eternatus VMAX|H;swshp/SWSH297|Hisuian Zoroark V|P;swsh7/217|Rayquaza VMAX|H;swsh11tg/TG06|Gengar|G;svp/30|Chien-Pao ex|P;swsh12/175|Regieleki V|U;swsh9tg/TG04|Jolteon|G;swshp/SWSH106|Single Strike Urshifu V|P;sv4pt5/234|Charizard ex|S;swsh11/212|Giratina VSTAR|H;swshp/SWSH235|Dragonite V|P;sv4/248|Iron Hands ex|S;rsv10pt5/166|Reshiram ex|S;swshp/SWSH194|Leafeon V|P;swsh7/194|Rayquaza V|U;sv8pt5/165|Dragapult ex|S;svp/53|Mew ex|P;sv8pt5/145|Teal Mask Ogerpon ex|S;swsh10/208|Origin Forme Palkia VSTAR|H;swshp/SWSH061|Pikachu V|P;sv5/215|Walking Wake ex|H;sv3pt5/201|Alakazam ex|S;swshp/SWSH238|Hisuian Decidueye V|P;swsh35/79|Charizard V|H;sv2/263|Ting-Lu ex|S;swshp/SWSH198|Pikachu V|P;swsh7/169|Flareon V|U;sv8pt5/166|Raging Bolt ex|S;swshp/SWSH045|Eternatus VMAX|P;sv4pt5/241|Chi-Yu ex|H;swsh7/213|Lycanroc VMAX|H;swshp/SWSH202|Sylveon V|P;swsh11/201|Giratina VSTAR|H;swsh12/201|Regidrago VSTAR|H;swshp/SWSH100|Venusaur V|P;sv9/166|Lycanroc|I;sv8/238|Pikachu ex|S;swshp/SWSH195|Leafeon VSTAR|P;sv5/205|Walking Wake ex|S;sv3/205|Scizor|I;swshp/SWSH014|Rillaboom V|P;zsv10pt5/172|Zekrom ex|H;sv2/275|Ting-Lu ex|H;swshp/SWSH263|Zeraora V|P;swsh10/168|Luxray V|U;sv3/223|Charizard ex|S;swshp/SWSH255|Origin Forme Dialga V|P;swsh10/173|Hisuian Decidueye V|U;swsh7/215|Umbreon VMAX|H;swshp/SWSH150|Vaporeon V|P;sv8pt5/162|Roaring Moon ex|S;sv3/228|Charizard ex|H;swshp/SWSH180|Flareon VMAX|P;sv8pt5/176|Iron Leaves ex|H;swsh11/174|Kyurem V|U;swshp/SWSH298|Hisuian Zoroark VSTAR|P;swsh7/192|Dragonite V|U;sv1/220|Kingambit|I;svp/165|Terapagos ex|P;sv5/204|Gouging Fire ex|S;swsh7/193|Rayquaza V|U;svp/29|Koraidon ex|P;swsh9tg/TG05|Zekrom|G;swsh7/218|Rayquaza VMAX|H;swshp/SWSH184|Jolteon VMAX|P;swsh9/163|Zamazenta V|U;sv8pt5/150|Glaceon ex|S;swshp/SWSH181|Vaporeon V|P;sv1/203|Armarouge|I;sv7/151|Zeraora|I;svp/17|Lucario ex|P;zsv10pt5/168|Excadrill ex|S;swsh12/186|Lugia V|U;svp/84|Quaquaval ex|P;swsh12/184|Regidrago V|U;sv4pt5/243|Miraidon ex|H;swshp/SWSH264|Zeraora VMAX|P;swsh7/172|Vaporeon V|U;sv2/274|Chien-Pao ex|H;swshp/SWSH044|Eternatus V|P;sv2/210|Baxcalibur|I;swsh12/183|Regidrago V|U;svp/31|Tinkaton ex|P;swsh11/186|Giratina V|U;sv2/260|Quaquaval ex|S;swshp/SWSH109|Tyranitar V|P;sv10/230|Ethan's Ho-Oh ex|S;swsh10tg/TG29|Ice Rider Calyrex VMAX|H;swshp/SWSH291|Lucario VSTAR|P;sv8pt5/157|Iron Valiant ex|S;sv2/262|Tinkaton ex|S;svp/50|Alakazam ex|P;swsh9/158|Raichu V|U;me1/179|Mega Lucario ex|S;svp/144|Gouging Fire ex|P;sv10/241|Cynthia's Garchomp ex|H;sv3pt5/205|Mew ex|H;swshp/SWSH280|Regieleki V|P;sv2/256|Meowscarada ex|S;sv8pt5/146|Flareon ex|S;svp/68|Iron Valiant ex|P;sv1/253|Miraidon ex|H;swsh7/227|Inteleon|H;swshp/SWSH133|Lance's Charizard V|P;sv6/211|Teal Mask Ogerpon ex|S;me1/181|Mega Latias ex|S;svp/147|Iron Boulder ex|P;sv4/251|Roaring Moon ex|S;swsh11/203|Hisuian Zoroark VSTAR|H;swshp/SWSH266|Deoxys V|P;swsh12/172|Reshiram V|U;sv9/187|Salamence ex|S;svp/67|Roaring Moon ex|P;sv3pt5/202|Zapdos ex|S;sv9/167|N's Reshiram|I;swsh7/208|Glaceon VMAX|H;swsh7/196|Noivern V|U;swsh12pt5gg/GG70|Arceus VSTAR|H;me1/188|Mega Lucario ex|H;zsv10pt5/166|Zekrom ex|S;swsh12pt5gg/GG67|Origin Forme Palkia VSTAR|H;sv3pt5/168|Charmander|I;sv1/247|Koraidon ex|S;sv8pt5/144|Leafeon ex|S;swsh11/197|Kyurem VMAX|H;sv1/254|Koraidon ex|H;swsh10tg/TG30|Shadow Rider Calyrex VMAX|H;swsh12pt5gg/GG05|Lapras|G;sv10/201|Zamazenta|I;sv8pt5/155|Espeon ex|S;sv8pt5/178|Walking Wake ex|H;swsh7/195|Noivern V|U;sv5/206|Iron Crown ex|S;sv8pt5/153|Jolteon ex|S;sv6/213|Wellspring Mask Ogerpon ex|S;sv3pt5/198|Venusaur ex|S;sv4pt5/245|Koraidon ex|H;swsh12/185|Lugia V|U;sv10/231|Team Rocket's Mewtwo ex|S;sv8pt5/158|Iron Crown ex|S;swsh7/204|Leafeon VMAX|H;swsh12/211|Lugia VSTAR|H;sv2/258|Skeledirge ex|S;swsh12/198|Regieleki VMAX|H;sv4pt5/242|Chien-Pao ex|H;sv10/240|Team Rocket's Mewtwo ex|H;swsh7/173|Suicune V|U;sv10/194|Misty's Lapras|I;swsh7/180|Espeon V|U`.split(';').map(x=>{const[id,n,r]=x.split('|');return{id,n,r}}),BYID=new Map(CARDS.map(c=>[c.id,c]));
+const RAR={S:['스페셜 일러스트 레어','Special illustration rare'],I:['일러스트 레어','Illustration rare'],H:['하이퍼 레어','Hyper rare'],G:['갤러리 레어','Gallery rare'],U:['울트라 레어','Ultra rare'],P:['프로모','Promo']},rar=c=>t(...RAR[c.r]);
+const src=(c,hi)=>`https://images.pokemontcg.io/${c.id}${hi?'_hires':''}.png`;
+const pic=(c,hi)=>`<img src="${src(c,hi)}" alt="${esc(c.n)}" width="${hi?733:245}" height="${hi?1024:342}" crossorigin="anonymous" referrerpolicy="no-referrer" decoding="async"${hi?'':' loading="lazy"'}>`;
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+// one a day, picked from the date with no repeat until the whole list is used; kept with the day once points are saved
+const orders={};
+function cardOf(k){const own=BYID.get(S.days[k]?.card);if(own)return own;const[y,m,d]=k.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/864e5),L=CARDS.length,z=Math.floor(n/L);
+  const o=orders[z]||=(()=>{const f=rng(z*7919+11),o=CARDS.map((_,i)=>i);for(let i=L-1;i>0;i--){const j=Math.floor(f()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o})();return CARDS[o[n%L]]}
+// nothing below the start level (28), faint on it, clearer with each point, whole at the goal
+const vis=(n,goal,from,won)=>won||n>=goal?1:n<from||from>=goal?0:.07+.93*((n-from)/(goal-from))**1.4;
+function big(c,o,s){$('sv').innerHTML=o?`<div style="opacity:${o}">${pic(c,1)}</div>`:'';$('sv').hidden=!o;$('sw').textContent=s||(o>=1?`${c.n}, ${rar(c)}`:o?t('어떤 카드일까요? 점수를 모을수록 또렷해져요.','Which card is it? It gets clearer with every point.'):t(`${cfg().show}점부터 카드가 보이기 시작해요.`,`A card starts to appear at ${cfg().show} points.`));$('show').showModal()}
+
+/* ---------- render ---------- */
+function put(id,h){if(last[id]!==h){last[id]=h;$(id).innerHTML=h}}
+function words(){const l=ko()?'ko':'en';if(last.lang===l)return;last.lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-ko]').forEach(e=>e.textContent=e.dataset[l]);document.querySelectorAll('[data-phko]').forEach(e=>e.placeholder=e.dataset['ph'+l]);
+  $('gear').ariaLabel=t('설정','Settings');$('older').ariaLabel=t('지난주','Earlier week');$('newer').ariaLabel=t('다음 주','Later week');$('slot').ariaLabel=t('오늘의 카드 크게 보기',"Look at today's card");
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+const pm=p=>(p<0?'−':'+')+Math.abs(Number(p)),pts=n=>t(n+'점',n+(n===1?' point':' points'));
+const row=(e,del)=>`<div class="cell"><span>${esc(e.l||(e.p<0?t('점수 빼기','Points taken away'):t('점수 더하기','Points added')))}<small>${new Date(Number(e.t)).toLocaleTimeString(ko()?'ko-KR':'en-GB',{hour:'numeric',minute:'2-digit'})}</small></span><b class="${e.p<0?'m':''}">${pm(e.p)}</b>${del?`<button class="ib" data-del="${esc(e.id)}" aria-label="${t('지우기','Remove')}">${X}</button>`:''}</div>`;
+function render(){
+  const T=today();if(T!==day0){day0=T;view=null;week=0;shown=null}
+  words();
+  const c=cfg(),A=compute(),K=view||T,D=A[K]||{start:0,auto:0,total:0,r:ruleNow(),played:false},{r,total}=D,past=K!==T,open=total>=r.goal,game=gameOf(c);
+  $('title').textContent=c.name?t(`${c.name}의 카드 퀘스트`,`${c.name}'s Card Quest`):t('카드 퀘스트','Card Quest');
+  document.body.dataset.tab=tab;[0,1,2].forEach(i=>$('v'+i).hidden=i!==tab);document.querySelectorAll('nav button').forEach((b,i)=>i===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  /* card */
+  const cd=cardOf(K),vi=ready?vis(total,r.goal,c.show,D.won):0;
+  put('card',vi?pic(cd,1):'');$('card').style.opacity=vi.toFixed(3);$('foil').style.opacity=(vi*vi*.5).toFixed(3);$('hint').textContent=vi&&noPic===cd.id?t('인터넷 연결을 확인해 주세요','Check your connection'):vi||!ready?'':t(`${c.show}점부터\n카드 등장`,`Card from\n${c.show} points`);$('slot').onclick=()=>big(cd,vi);
+  /* score */
+  $('num').textContent=total;$('num').className=String(total).length>2?'l':'';$('of').textContent=t(`${past?'이날':'오늘'} 점수, 목표 ${r.goal}점`,`${past?'Points':"Today's points"}, goal ${r.goal}`);
+  const g=Math.min(D.start,total,r.goal);$('t1').style.width=g/r.goal*100+'%';$('t2').style.width=Math.max(0,Math.min(total,r.goal)-g)/r.goal*100+'%';
+  let lp=-99;const mk=[[c.show,t('카드','card')],...(r.max?[[r.from,t('이월','carry')]]:[])].filter(m=>m[0]>0&&m[0]<=r.goal*.84).sort((a,b)=>a[0]-b[0]).filter(m=>{const p=m[0]/r.goal*100;if(p-lp<20||p<8)return false;lp=p;return true});
+  put('marks',mk.map(m=>`<span style="left:${m[0]/r.goal*100}%">${m[0]} ${m[1]}</span>`).join('')+`<span>${r.goal}</span>`);
+  /* words */
+  const next=carry(total,r,D.played),left=r.goal-total,nx=past?t('다음 날은','The next day'):t('내일은','Tomorrow');
+  $('h').textContent=!ready?t('불러오는 중','Loading'):D.played?t(`${game}, 재미있게 했어요!`,`Enjoyed ${game}!`):open?t(`${game} 할 수 있어요!`,`You unlocked ${game}!`):t(`${left}점 더 모으면 ${game}!`,`${left} more to unlock ${game}`);
+  $('p').textContent=!ready?'':next?(open&&!D.played&&!past?t(`늦었다면 내일 ${next}점으로 시작해요.`,`Too late today? Tomorrow starts with ${next}.`):t(`${nx} ${next}점으로 시작해요.`,`${nx} starts with ${next}.`)):r.max&&!D.played?t(`${r.from}점을 넘으면 ${past?'다음 날로':'내일로'} 이월돼요.`,`Points above ${r.from} carry over.`):t(`${nx} 0점부터 시작해요.`,`${nx} starts from 0.`);
+  $('play').hidden=!ready||!open||D.played;$('hero').classList.toggle('open',!$('play').hidden);$('play').textContent=past?t('게임한 날로 표시','Mark as played'):t(`${game} 시작`,`Play ${game}`);
+  $('past').hidden=!past;$('past').firstElementChild.textContent=long(K);
+  buttons();
+  /* today's list */
+  $('lh').textContent=$('lb').textContent=past?t('이날 기록','Points that day'):t('오늘 기록',"Today's points");$('lc').textContent=t(entries(S.days[K]).length+'개',entries(S.days[K]).length);
+  put('log',(D.played?`<div class="cell"><span>${esc(game)}</span><b>${t('완료','Played')}</b><button class="ib" data-unplay aria-label="${t('완료 취소','Undo played')}">${X}</button></div>`:'')+entries(S.days[K]).reverse().map(e=>row(e,1)).join('')
+   +(D.start?`<div class="cell"><span>${S.days[K]?.so!=null?t('시작 점수','Starting points'):t('전날에서 이월','Carried over')}</span><b>+${Number(D.start)}</b></div>`:'')||`<p class="none">${t('아직 기록이 없어요.','No points yet.')}</p>`);
+  /* history */
+  const end=plus(T,-7*week),W=[6,5,4,3,2,1,0].map(i=>plus(end,-i));
+  $('wt').textContent=week?`${fmt(W[0],{day:'numeric',month:'short'})} – ${fmt(end,{day:'numeric',month:'short'})}`:t('최근 7일','Last 7 days');
+  put('bars',W.map(k=>{const d=A[k],v=d?d.total:0;return `<button class="${d?.won?'won':''}" data-k="${k}"${ready?'':' disabled'} aria-label="${long(k)}, ${pts(v)}${d?.won?', '+t('목표 달성','goal reached'):''}"><strong>${v}</strong><i style="--h:${Math.min(100,v/(d?.r.goal||r.goal)*100)}%"></i>${fmt(k,{weekday:'short'})}<br>${dt(k).getDate()}<em>${d?.won?'✓':''}</em></button>`}).join(''));
+  $('newer').disabled=!week;$('older').disabled=!Object.keys(A)[0]||Object.keys(A)[0]>=W[0];
+  $('tot').textContent=t(`전체 기록 ${Object.keys(S.days).length}일, 목표 달성 ${Object.values(A).filter(d=>d.won).length}일`,`${Object.keys(S.days).length} days recorded, ${Object.values(A).filter(d=>d.won).length} goals reached`);
+  put('hist',[...W].reverse().filter(k=>entries(S.days[k]).length).map(k=>`<p class="sec">${long(k)}</p><div class="grp">${entries(S.days[k]).reverse().map(e=>row(e)).join('')}</div>`).join(''));
+  /* album */
+  const own=new Map();for(const k of Object.keys(A).reverse())if(A[k].won){const x=cardOf(k);own.has(x.id)?own.get(x.id).n++:own.set(x.id,{x,k,n:1})}
+  $('ac').textContent=t(`모은 카드 ${own.size}장`,own.size===1?'1 card':`${own.size} cards`);
+  if(tab===2)put('alb',[...own.values()].map(({x,k,n})=>`<button data-c="${x.id}" data-k="${k}">${pic(x)}<span>${esc(x.n)}</span><small>${rar(x)}${n>1?' ×'+n:''}</small></button>`).join(''));
+  $('gear').disabled=!ready;
+  const lk=$('lock'),un=Date.now()<openUntil;lk.hidden=!c.pin;lk.ariaLabel=un?t('잠그기','Lock now'):t('잠금 풀기','Unlock');
+  if(last.lk!==un){last.lk=un;lk.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 11V7q0-4 4-4t4 4${un?'':'v4'}"/><rect x="5" y="11" width="14" height="10" rx="2.500" fill="currentColor"/></svg>`}
+  if(ready){const was=shown;shown={k:K,t:total};if(was&&was.k===K&&!past&&open&&was.t<r.goal&&!D.played)party(game,next,cd)}
+}
+let noPic='';$('card').addEventListener('error',()=>{noPic=cardOf(view||today()).id;$('card').firstElementChild.style.visibility='hidden';render()},true);$('card').addEventListener('load',()=>{noPic=''},true);
+const amt=()=>num($('amt').value,1,500,0);
+function buttons(){const n=amt();$('minus').textContent=n?t(`${n}점 빼기`,`Take away ${n}`):t('빼기','Take away');$('plus').textContent=n?t(`${n}점 더하기`,`Add ${n}`):t('더하기','Add');$('minus').disabled=$('plus').disabled=!ready||!n;$('plus').className='btn'+($('play').hidden?' p':'')}
+
+/* ---------- actions ---------- */
+let undo=null,tt;
+function toast(s,u){undo=u||null;$('toast').firstElementChild.textContent=s;$('undo').hidden=!u;(document.querySelector('dialog[open]')||document.body).append($('toast'));$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+const stamp=k=>({...(k===today()||!S.days[k]?.rule?{rule:ruleNow()}:{}),...(S.days[k]?.card?{}:{card:cardOf(k).id})});
+function add(sign){const n=amt();if(!n||!ready)return;parent(()=>{const k=view||today(),id=uid(),p=sign*n,l=$('why').value.trim();save(k,{e:{[id]:{p,l,t:Date.now(),x:false}},...stamp(k)});$('amt').value=$('why').value='';document.activeElement?.blur?.();buttons();navigator.vibrate?.(20);
+  toast(sign<0?t(`${n}점을 뺐어요`,`Took away ${n}`):t(`${n}점을 더했어요`,`Added ${n}`),()=>save(k,{e:{[id]:{x:true}}}))})}
+$('amt').oninput=buttons;$('entry').onsubmit=e=>{e.preventDefault();add(1)};$('minus').onclick=()=>add(-1);
+let then=null,sum=null;
+function parent(fn){const c=cfg();if(!c.pin||Date.now()<openUntil){if(c.pin)openUntil=Date.now()+18e4;return fn()}
+  then=fn;sum=null;$('pi').value='';$('pe').textContent='';$('pi').type='password';$('pq').textContent=t('점수를 바꾸려면 PIN을 입력하세요.','Enter the PIN to change points.');$('forgot').hidden=false;$('pin').showModal();$('pi').focus()}
+$('pf').onsubmit=e=>{e.preventDefault();const v=$('pi').value.trim();
+  if(sum!=null?Number(v)===sum:v===cfg().pin){if(sum!=null)save('cfg',{pin:''});openUntil=Date.now()+18e4;$('pin').close();render();const f=then;then=null;f?.()}
+  else{$('pe').textContent=sum!=null?t('답이 달라요. 다시 해 보세요.','Not quite. Try again.'):t('PIN이 맞지 않아요. 다시 입력하세요.','That PIN is wrong. Try again.');$('pi').value='';$('pi').focus()}};
+$('forgot').onclick=()=>{const a=13+Math.floor(Math.random()*16),b=17+Math.floor(Math.random()*12);sum=a*b;$('pq').textContent=t(`어른 확인: ${a} × ${b} = ? 맞히면 PIN이 없어져요.`,`Grown-ups: what is ${a} × ${b}? The right answer removes the PIN.`);$('pi').type='text';$('pi').value='';$('pe').textContent='';$('forgot').hidden=true;$('pi').focus()};
+$('lock').onclick=()=>{if(Date.now()<openUntil){openUntil=0;render()}else parent(()=>{})};
+$('undo').onclick=()=>{$('toast').hidden=true;undo?.();undo=null};
+$('log').onclick=e=>{const k=view||today(),b=e.target.closest('[data-del]');
+  if(b)parent(()=>{const id=b.dataset.del;save(k,{e:{[id]:{x:true}}});toast(t('지웠어요','Removed'),()=>save(k,{e:{[id]:{x:false}}}))});
+  else if(e.target.closest('[data-unplay]'))parent(()=>save(k,{played:false}))};
+const played=()=>parent(()=>{const k=view||today();save(k,{played:true,...stamp(k)});toast(t('게임 시작!','Have fun!'),()=>save(k,{played:false}))});
+$('play').onclick=played;$('now').onclick=()=>{$('party').close();played()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=+b.dataset.t;if(tab===0)view=null;render();scrollTo(0,0)}};
+$('bars').onclick=e=>{const b=e.target.closest('[data-k]');if(b){view=b.dataset.k===today()?null:b.dataset.k;tab=0;render();scrollTo(0,0)}};
+$('logb').onclick=()=>$('logd').showModal();
+$('back').onclick=()=>{view=null;render()};
+$('older').onclick=()=>{week++;render()};$('newer').onclick=()=>{week=Math.max(0,week-1);render()};
+$('alb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const c=BYID.get(b.dataset.c);big(c,1,`${c.n}, ${rar(c)}. ${long(b.dataset.k)}`)}};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+function party(game,next,cd){if(document.querySelector('dialog[open]'))return;$('pg').innerHTML=pic(cd,1);$('ph').textContent=t('카드 획득!','You won a card!');
+  $('pp').textContent=`${cd.n}, ${rar(cd)}. `+t(`이제 ${game} 할 수 있어요.`,`You can play ${game}.`)+(next?t(` 내일은 ${next}점으로 시작해요.`,` Tomorrow starts with ${next}.`):'');$('party').showModal()}
+const sl=$('slot');sl.onpointermove=e=>{const b=sl.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;sl.style.setProperty('--ry',x*22+'deg');sl.style.setProperty('--rx',-y*18+'deg');sl.style.setProperty('--fx',50+x*90+'%')};
+sl.onpointerleave=sl.onpointercancel=()=>['--rx','--ry','--fx'].forEach(p=>sl.style.removeProperty(p));
+
+/* ---------- settings ---------- */
+const NUMS=[['goal','목표 점수','Points to unlock',5],['from','이 점수를 넘으면 이월','Carry over only above',0],['max','최대 이월 점수','Most that can carry over',0],['show','카드가 보이기 시작','Card starts to appear at',0]];
+function numRows(){const c=cfg();$('nums').innerHTML=NUMS.map(([k,a,b,lo])=>`<div class="cell"><label for="c-${k}">${t(a,b)}</label><div class="st"><button data-n="${k}" data-by="-1" aria-label="−1">−</button><input type="number" inputmode="numeric" id="c-${k}" min="${lo}" max="500" value="${c[k]}"><button data-n="${k}" data-by="1" aria-label="+1">+</button></div></div>`).join('')}
+function example(){const r=ruleNow(),v=[...new Set([r.from,r.from+1,r.from+Math.ceil(r.max/2),r.goal])].sort((a,b)=>a-b);$('ex').textContent=t('이월 예: ','Carries over: ')+v.map(x=>`${x} → ${carry(x,r)}`).join(', ')}
+function soShow(){const D=compute()[today()];$('c-so').value=D.start;$('sohint').textContent=S.days[today()]?.so!=null?t(`직접 정함 (이월 ${D.auto}점)`,`Set by hand (carried over: ${D.auto})`):t('전날에서 이월된 점수','Carried over from yesterday')}
+function fillCfg(){const c=cfg();$('c-name').value=c.name;$('c-game').value=c.game;$('c-game').placeholder=t('포켓몬 카드게임','the Pokémon card game');$('c-ap').checked=c.ap;$('c-pin').value=c.pin;$('rs').value='';numRows();example();soShow();
+  $('bmsg').textContent=store.kind==='remote'?t('점수는 Claude 계정에 저장돼서 로그인한 기기 어디서나 보여요.','Points are saved to your Claude account and show on any device you sign in on.'):t('기록은 이 휴대폰에 계속 남아요. 브라우저 데이터를 지우면 사라지니 가끔 백업을 복사해 두세요.','Records stay on this phone until its browser data is cleared, so copy a backup now and then.')}
+$('gear').onclick=()=>parent(()=>{fillCfg();$('cfg').showModal()});
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){save('cfg',{lang:b.dataset.l});fillCfg()}};
+const rule=()=>{if(S.days[today()])save(today(),{rule:ruleNow()});example()};
+const setNum=(k,v)=>{v=num(v,NUMS.find(n=>n[0]===k)[3],500,cfg()[k]);$('c-'+k).value=v;save('cfg',{[k]:v});rule()};
+$('nums').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setNum(b.dataset.n,cfg()[b.dataset.n]+ +b.dataset.by)};
+$('nums').onchange=e=>setNum(e.target.id.slice(2),e.target.value);
+$('c-name').onchange=e=>save('cfg',{name:e.target.value.trim()});$('c-game').onchange=e=>save('cfg',{game:e.target.value.trim()});
+$('c-ap').onchange=e=>{save('cfg',{ap:e.target.checked});rule()};
+$('c-pin').onchange=e=>{const v=e.target.value.trim();if(v&&!/^\d{4}$/.test(v)){e.target.value=cfg().pin;$('pinmsg').textContent=t('숫자 4자리로 입력하세요. PIN은 바뀌지 않았어요.','Use 4 digits. The PIN was not changed.');return}$('pinmsg').textContent=v?t('PIN을 저장했어요.','PIN saved.'):t('PIN을 쓰지 않아요.','No PIN is set.');openUntil=Date.now()+18e4;save('cfg',{pin:v})};
+const setSo=v=>{const k=today(),D=compute()[k];v=num(v,0,500,D.start);save(k,{so:v===D.auto?null:v,...stamp(k)});soShow()};
+$('c-so').onchange=e=>setSo(e.target.value);document.querySelectorAll('[data-so]').forEach(b=>{b.ariaLabel=b.dataset.so;b.onclick=()=>setSo(compute()[today()].start+ +b.dataset.so)});
+$('copy').onclick=async()=>{const s=JSON.stringify({app:'card-quest',cfg:S.cfg,days:S.days});try{await navigator.clipboard.writeText(s);$('bmsg').textContent=t('복사했어요. 메모처럼 안전한 곳에 붙여 넣어 두세요.','Copied. Paste it somewhere safe, such as a note.')}catch{$('rs').value=s;$('rs').select();$('bmsg').textContent=t('위 칸의 내용을 복사하세요.','Copy the text in the box above.')}};
+let armed=0;
+$('restore').onclick=()=>{let v;try{v=JSON.parse($('rs').value);if(v.app!=='card-quest'||!isO(v.days)||!isO(v.cfg))throw 0}catch{$('bmsg').textContent=t('백업 내용이 아니에요. 전체를 붙여 넣으세요.','That is not a backup. Paste the whole text.');return}
+  const n=Object.entries(v.days).filter(([k,d])=>isDay(k)&&isO(d));
+  if(Date.now()-armed>1e4){armed=Date.now();$('bmsg').textContent=t(`${n.length}일 기록을 더하고 설정을 바꿔요. 한 번 더 누르면 복원돼요.`,`This adds ${n.length} days and replaces your settings. Tap Restore again to go ahead.`);return}
+  armed=0;const c={};for(const k in DEF)if(typeof v.cfg[k]===typeof DEF[k])c[k]=v.cfg[k];save('cfg',c);
+  for(const[k,d]of n){const e={};for(const[i,x]of Object.entries(d.e||{}))if(/^\w+$/.test(i)&&isO(x))e[i]={p:num(x.p,-500,500,0),l:String(x.l||'').slice(0,60),t:num(x.t,0,9e15,0),x:!!x.x};
+    const o={e,played:!!d.played,so:d.so==null?null:num(d.so,0,500,0)};if(BYID.has(d.card))o.card=d.card;if(isO(d.rule))o.rule={goal:num(d.rule.goal,5,500,50),from:num(d.rule.from,0,500,40),max:num(d.rule.max,0,500,10),ap:d.rule.ap!==false};save(k,o)}
+  $('cfg').close();toast(t('복원했어요','Backup restored'))};
+
+/* ---------- install and start ---------- */
+let bip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{bip?.prompt();await bip?.userChoice;bip=null;$('inst').hidden=true};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({a:$('amt').value,w:$('why').value,tab}));
+const back=d=>{if(d?.a)$('amt').value=d.a;if(d?.w)$('why').value=d.w;if(d?.tab)tab=d.tab;render()};hot?.ready?hot.ready(back):back(hot?.data);
+if(window.claude?.use){const slow=setTimeout(LATE,12000);
+  window.claude.use('db').then(d=>d,()=>null).then(d=>{clearTimeout(slow);net(d?'':t('지금은 점수가 이 기기에만 저장돼요. Claude에 로그인하면 다른 기기에서도 볼 수 있어요.','Points stay on this device for now. Sign in to Claude to see them everywhere.'));store=d?remote(d):local;store.start()})}
+else{store=local;store.start();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+setInterval(()=>{if(today()!==day0||(openUntil&&Date.now()>openUntil)){if(Date.now()>openUntil)openUntil=0;render()}},15000);
+document.addEventListener('visibilitychange',()=>document.hidden||render());
+}
+</script>
+</body>
+</html>
