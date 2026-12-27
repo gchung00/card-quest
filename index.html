@@ -42,9 +42,11 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .nx{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:26px;box-shadow:var(--s2);overflow:visible}
 .slot{position:relative;width:clamp(76px,calc((100dvh - 330px)*.2),108px);flex:none;aspect-ratio:733/1024;perspective:900px;padding:0;border-radius:8px;display:block}
 .tilt{position:absolute;inset:0;border-radius:4.8%/3.45%;background:linear-gradient(160deg,#fff,#ece8df);box-shadow:inset 0 0 0 1px #ddd7ca,0 1px 2px rgba(40,30,10,.14),0 6px 12px -4px rgba(40,30,10,.2),0 20px 30px -14px rgba(40,30,10,.42);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s;display:grid;place-items:center;overflow:hidden}
-#card{position:absolute;inset:0;transition:opacity .7s}#card img{display:block;width:100%;height:100%;object-fit:cover}
-.foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(255,120,190,.5) 40%,rgba(255,240,140,.5) 47%,rgba(130,255,210,.5) 54%,rgba(130,170,255,.5) 61%,transparent 74%);background-size:260% 100%;background-position:var(--fx,38%) 0}
-.hint{color:var(--sub);font-size:.8125rem;font-weight:600;line-height:1.35;padding:0 6px;text-align:center;position:relative;word-break:keep-all;white-space:pre-line}
+#card{position:absolute;inset:0}#card img{display:block;width:100%;height:100%;object-fit:cover}
+.cov{position:absolute;inset:0;display:grid;grid-template:repeat(6,1fr)/repeat(4,1fr);border-radius:4.8%/3.45%;overflow:hidden;pointer-events:none}
+.cov i{margin:0 -.5px -.5px 0;background:linear-gradient(90deg,#1b4632,#3b7d5f 45%,#1b4632);box-shadow:inset 0 0 0 .5px rgba(20,14,4,.14),inset 0 1px 1px rgba(255,255,255,.22);transition:opacity .55s,transform .55s cubic-bezier(.4,0,.6,1)}.cov i.v{background:linear-gradient(#163a29,#2f6b50 45%,#163a29)}.cov i.o{opacity:0;transform:scale(.5) rotate(10deg)}
+#cov{position:absolute;inset:0}.foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(255,120,190,.5) 40%,rgba(255,240,140,.5) 47%,rgba(130,255,210,.5) 54%,rgba(130,170,255,.5) 61%,transparent 74%);background-size:260% 100%;background-position:var(--fx,38%) 0}
+.hint{z-index:1;color:#f1ead9;font-size:.8125rem;font-weight:600;line-height:1.35;padding:0 6px;text-align:center;text-shadow:0 1px 2px rgba(10,30,20,.55);position:relative;word-break:keep-all;white-space:pre-line}
 .score{position:relative;text-align:center;display:grid;justify-items:center}.score span{color:var(--sub);font-size:clamp(.875rem,5.2cqmin,1.125rem);font-weight:600;line-height:1.3}
 .score b{display:block;font:600 44cqmin/1 var(--num);letter-spacing:-.045em;margin:0 0 .02em -.045em;font-variant-numeric:lining-nums}.score b.l{font-size:34cqmin}
 .say{flex:1;min-width:0}.say h2{text-wrap:balance;word-break:keep-all;font-size:1.1875rem;font-weight:700;letter-spacing:-.015em;line-height:1.3}#play{margin-top:10px;min-height:48px}
@@ -109,7 +111,7 @@ input[role=switch]:checked{background:var(--green)}input[role=switch]:checked::b
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:10px;padding:3px;flex:none}
 .seg button{min-height:40px;padding:0 16px;border-radius:8px;font-weight:600}.seg [aria-pressed=true]{background:var(--cell);box-shadow:0 1px 2px rgba(40,30,10,.12),0 3px 8px -2px rgba(40,30,10,.2)}
 textarea{width:100%;border:0;background:none;padding:12px 16px;display:block;resize:vertical}
-#show{text-align:center}.vc{width:min(290px,72vw);margin:0 auto 18px;filter:drop-shadow(0 2px 3px rgba(40,30,10,.16)) drop-shadow(0 22px 24px rgba(40,30,10,.3))}.vc img{display:block;width:100%;height:auto;border-radius:4.8%/3.45%}
+#show{text-align:center}.vc{width:min(290px,72vw);margin:0 auto 18px;filter:drop-shadow(0 2px 3px rgba(40,30,10,.16)) drop-shadow(0 22px 24px rgba(40,30,10,.3))}.vc>div{position:relative}.vc img{display:block;width:100%;height:auto;border-radius:4.8%/3.45%}
 #party{text-align:center}#party .bd{padding-top:30px}
 #party .vc{animation:turn .9s cubic-bezier(.2,.9,.3,1.1)}@keyframes turn{from{transform:perspective(900px) rotateY(180deg) scale(.6)}}
 #party h2{font-size:1.75rem;letter-spacing:-.02em}#party p{margin:6px 0 20px;color:var(--sub)}
@@ -133,7 +135,7 @@ dialog{margin:auto;border-radius:28px}}
 <div id="net" role="status" hidden></div>
 <section id="v0"><div id="past" hidden><span></span><button class="btn" id="back" data-ko="오늘로" data-en="Today"></button></div>
 <p id="day"></p><div id="hero"><div class="dial"><svg id="ring" viewBox="0 0 320 320" aria-hidden="true"></svg><div class="score"><span id="of"></span><b id="num">0</b><span id="gl"></span></div></div>
-<div class="grp nx"><button class="slot" id="slot"><span class="tilt"><span class="hint" id="hint"></span><span id="card" aria-hidden="true"></span><span class="foil" id="foil"></span></span></button>
+<div class="grp nx"><button class="slot" id="slot"><span class="tilt"><span class="hint" id="hint"></span><span id="card" aria-hidden="true"></span><span class="foil" id="foil"></span><span id="cov" aria-hidden="true"></span></span></button>
 <div class="say" aria-live="polite"><h2 id="h"></h2><p id="p"></p><button class="btn p" id="play" hidden></button></div></div>
 <form id="entry" autocomplete="off"><div class="pad"><button type="button" class="btn d" id="minus"></button><input id="amt" type="number" inputmode="numeric" min="1" max="500" step="1" data-phko="Points" data-phen="Points"><button class="btn" id="plus"></button></div></form></div>
 <button id="logb"><span id="lb"></span><b id="lc"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></section>
@@ -249,9 +251,13 @@ const orders={},DAY1=Date.UTC(2026,11,1)/864e5;
 function cardOf(k){const own=BYID.get(S.days[k]?.card);if(own)return own;const[y,m,d]=k.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/864e5-DAY1),L=CARDS.length,z=Math.floor(n/L);
   const o=orders[z]||=(()=>{const f=rng(z*7919+11),o=CARDS.map((_,i)=>i);for(let i=L-1;i>0;i--){const j=Math.floor(f()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o})(),used=new Set(Object.values(S.days).map(d=>d.card)),at=n-z*L;
   for(let i=0;i<L;i++){const c=CARDS[o[(at+i)%L]];if(!used.has(c.id))return c}return CARDS[o[at]]}
-// nothing below the start level (28), faint on it, clearer with each point, whole at the goal
-const vis=(n,goal,from,won)=>won||n>=goal?1:n<from||from>=goal?0:.07+.93*((n-from)/(goal-from))**1.4;
-function big(c,o,s){$('sv').innerHTML=o?`<div style="opacity:${o}">${pic(c,1)}</div>`:'';$('sv').hidden=!o;$('sw').textContent=s||(o>=1?`${c.n}, ${rar(c)}`:o?t('어떤 카드일까요? 점수를 모을수록 또렷해져요.','Which card is it? It gets clearer with every point.'):t(`${cfg().show}점부터 카드가 보이기 시작해요.`,`A card starts to appear at ${cfg().show} points.`));$('show').showModal()}
+// the card sits under 24 woven pieces: none lifts below the start level (28), one lifts on it, one more with about every point, all at the goal
+const PIECES=24,vis=(n,goal,from,won)=>won||n>=goal?PIECES:n<from||from>=goal?0:Math.min(PIECES-1,1+Math.floor((n-from)*(PIECES-2)/(goal-from)));
+// each card has its own order; the edges tend to go first, the name and the middle of the picture last
+const lifts={};
+const lift=id=>lifts[id]||=(()=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;const f=rng(h),w=Array.from({length:PIECES},(_,i)=>{const x=i%4,y=i>>2;return[i,f()*1.1+(y===0?x<3?1:.4:y<3?x%3?.9:.45:y===3?.3:0)]}).sort((a,b)=>a[1]-b[1]),o=[];w.forEach(([i],n)=>o[i]=n);return o})();
+const cover=(id,n)=>`<span class="cov" data-n="${n}">${lift(id).map((a,i)=>`<i data-a="${a}" class="${(i+(i>>2))%2?'v':''}${a<n?' o':''}"></i>`).join('')}</span>`;
+function big(c,n,s){const all=n>=PIECES;$('sv').innerHTML=n?`<div>${pic(all?c:{...c,n:t('오늘의 카드',"Today's card")},1)}${all?'':cover(c.id,n)}</div>`:'';$('sv').hidden=!n;$('sw').textContent=s||(all?`${c.n}, ${rar(c)}`:n?t(`어떤 카드일까요? ${PIECES}조각 중 ${n}조각이 열렸어요.`,`Which card is it? ${n} of ${PIECES} pieces are open.`):t(`${cfg().show}점부터 카드가 한 조각씩 열려요.`,`From ${cfg().show} points the card opens piece by piece.`));$('show').showModal()}
 
 /* ---------- render ---------- */
 function put(id,h){if(last[id]!==h){last[id]=h;$(id).innerHTML=h}}
@@ -290,7 +296,9 @@ function render(){
   document.body.dataset.tab=tab;[0,1,2].forEach(i=>$('v'+i).hidden=i!==tab);document.querySelectorAll('nav button').forEach((b,i)=>i===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   /* card */
   const cd=cardOf(K),vi=ready?vis(total,r.goal,c.show,D.won):0;
-  put('card',vi?pic(cd,1):'');$('card').style.opacity=vi.toFixed(3);$('foil').style.opacity=(vi*vi*.5).toFixed(3);$('hint').textContent=vi&&noPic===cd.id?t('인터넷 연결을 확인해 주세요','Check your connection'):vi||!ready?'':t(`${c.show}점부터\n카드 등장`,`Card from\n${c.show} points`);$('slot').onclick=()=>big(cd,vi);
+  const np=vi&&noPic===cd.id,up=np?0:vi;put('card',vi?pic(cd,1):'');$('foil').style.opacity=vi===PIECES?.5:0;
+  if($('cov').dataset.c!==cd.id){$('cov').dataset.c=cd.id;$('cov').innerHTML=cover(cd.id,up)}else $('cov').querySelectorAll('i').forEach(e=>e.classList.toggle('o',+e.dataset.a<up));$('cov').firstChild.dataset.n=up;
+  $('hint').textContent=np?t('인터넷 연결을 확인해 주세요','Check your connection'):vi||!ready?'':t(`${c.show}점부터\n카드 등장`,`Card from\n${c.show} points`);$('slot').onclick=()=>big(cd,vi);
   /* score */
   $('num').textContent=total;$('num').className=String(total).length>2?'l':'';$('of').textContent=past?'Points':'Today';$('gl').textContent=t(`목표 ${r.goal}점`,`Goal ${r.goal}`);
   $('day').hidden=past;$('day').textContent=long(K);ring(Math.min(D.start,total),total,r,c.show);
@@ -365,7 +373,7 @@ addEventListener('resize',()=>tab===1&&render());
 $('logb').onclick=()=>$('logd').showModal();
 $('back').onclick=()=>{view=null;render()};
 $('older').onclick=()=>{week++;sel=null;render()};$('newer').onclick=()=>{week=Math.max(0,week-1);sel=null;render()};
-$('alb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const c=BYID.get(b.dataset.c);big(c,1,`${c.n}, ${rar(c)}. ${long(b.dataset.k)}`)}};
+$('alb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const c=BYID.get(b.dataset.c);big(c,PIECES,`${c.n}, ${rar(c)}. ${long(b.dataset.k)}`)}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 function party(game,next,cd){if(document.querySelector('dialog[open]'))return;$('pg').innerHTML=pic(cd,1);$('ph').textContent='You got a card!';
