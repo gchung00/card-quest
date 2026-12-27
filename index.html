@@ -251,18 +251,20 @@ const orders={},DAY1=Date.UTC(2026,11,1)/864e5;
 function cardOf(k){const own=BYID.get(S.days[k]?.card);if(own)return own;const[y,m,d]=k.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/864e5-DAY1),L=CARDS.length,z=Math.floor(n/L);
   const o=orders[z]||=(()=>{const f=rng(z*7919+11),o=CARDS.map((_,i)=>i);for(let i=L-1;i>0;i--){const j=Math.floor(f()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o})(),used=new Set(Object.values(S.days).map(d=>d.card)),at=n-z*L;
   for(let i=0;i<L;i++){const c=CARDS[o[(at+i)%L]];if(!used.has(c.id))return c}return CARDS[o[at]]}
-// the card sits under a quilted cover of 25 diamonds: none lifts below the start level (28), one lifts on it, one more with about every point, all at the goal
-const QUILT=[];for(let y=0;y<=6;y++)for(let x=y%2;x<=6;x+=2)QUILT.push([x,y]);
+// the card sits under a quilted cover, strips of leather woven on the slant into small stitched diamonds: none lifts below the start level (28), one lifts on it, a few more with every point, all at the goal
+const QN=6,QM=2*QN,QUILT=[];for(let y=0;y<=QM;y++)for(let x=y%2;x<=QM;x+=2)QUILT.push([x,y]);
 const PIECES=QUILT.length,vis=(n,goal,from,won)=>won||n>=goal?PIECES:n<from||from>=goal?0:Math.min(PIECES-1,1+Math.floor((n-from)*(PIECES-2)/(goal-from)));
 // what is open starts out pale and gains colour up to the goal
 const tint=n=>n>=PIECES?1:+(.42+.5*n/PIECES).toFixed(3);
-// each card has its own order: never a corner first (too small to notice), and the edges tend to go first, the name and the middle of the picture last
+// each card has its own order: a whole diamond first, and the edges tend to go first, the name and the middle of the picture last
 const lifts={};
-const lift=id=>lifts[id]||=(()=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;const f=rng(h),w=QUILT.map(([x,y],i)=>[i,f()*1.1+(y===0?x<5?1:.4:y<4?x>0&&x<6?.95:.5:y===4?.3:.1)]).sort((a,b)=>a[1]-b[1]),o=[],k=w.findIndex(([i])=>QUILT[i][0]%6||QUILT[i][1]%6);w.unshift(...w.splice(k,1));w.forEach(([i],n)=>o[i]=n);return o})();
+const lift=id=>lifts[id]||=(()=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;const f=rng(h),w=QUILT.map(([x,y],i)=>[i,f()*1.1+(y<QM*.12?x<QM*.8?1:.4:y<QM*.6?x>1&&x<QM-1?.95:.5:y<QM*.72?.3:.1)]).sort((a,b)=>a[1]-b[1]),o=[],k=w.findIndex(([i])=>QUILT[i][0]%QM&&QUILT[i][1]%QM);w.unshift(...w.splice(k,1));w.forEach(([i],n)=>o[i]=n);return o})();
 let covers=0;
-function cover(id,n){const u='q'+covers++,W=100/6,H=139.7/6,d=(x,y,k)=>`M${(x*W).toFixed(2)} ${((y-k)*H).toFixed(2)}L${((x+k)*W).toFixed(2)} ${(y*H).toFixed(2)}L${(x*W).toFixed(2)} ${((y+k)*H).toFixed(2)}L${((x-k)*W).toFixed(2)} ${(y*H).toFixed(2)}Z`,l=lift(id);
-  return`<svg class="cov" viewBox="0 0 100 139.7" preserveAspectRatio="none" data-n="${n}"><defs><radialGradient id="${u}" cx=".42" cy=".36" r=".62"><stop stop-color="#ecdfcb"/><stop offset=".5" stop-color="#d4bfa2"/><stop offset="1" stop-color="#ae9677"/></radialGradient></defs>${QUILT.map(([x,y],i)=>`<g data-a="${l[i]}"${l[i]<n?' class="o"':''}><path d="${d(x,y,1.02)}" fill="url(#${u})" stroke="#8a7254" stroke-width=".7"/><path d="${d(x,y,.9)}" fill="none" stroke="#fcf5e8" stroke-width=".55" stroke-dasharray="1.7 1.2" stroke-linecap="round" opacity=".8"/></g>`).join('')}</svg>`}
-function big(c,n,s){const all=n>=PIECES;$('sv').innerHTML=n?`<div style="--t:${tint(n)}">${pic(all?c:{...c,n:t('오늘의 카드',"Today's card")},1)}${all?'':cover(c.id,n)}</div>`:'';$('sv').hidden=!n;$('sw').textContent=s||(all?`${c.n}, ${rar(c)}`:n?t(`어떤 카드일까요? ${PIECES}조각 중 ${n}조각이 열렸어요.`,`Which card is it? ${n} of ${PIECES} pieces are open.`):t(`${cfg().show}점부터 카드가 한 조각씩 열려요.`,`From ${cfg().show} points the card opens piece by piece.`));$('show').showModal()}
+function cover(id,n){const u='q'+covers++,W=100/QM,H=139.7/QM,P=(x,y)=>(x*W).toFixed(2)+' '+(y*H).toFixed(2),l=lift(id),g=(k,y1,y2,a,b,c)=>`<linearGradient id="${u+k}" x1=".25" y1="${y1}" x2=".75" y2="${y2}"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const one=(x,y,i)=>{const v=y%2,a=1.03,s=.74,e=.84,d=v?-1:1;// the two rows of stitches run along the strip
+    return`<g data-a="${l[i]}"${l[i]<n?' class="o"':''}><path d="M${P(x,y-a)}L${P(x+a,y)}L${P(x,y+a)}L${P(x-a,y)}Z" fill="url(#${u+v})" stroke="#0b2419" stroke-width=".45"/><path d="M${P(x-d*(1-s)/2-d*(e-s)/2,y-e+(1-s)/2)}L${P(x+d*(e-(1-s)/2),y+(1-s)/2+(e-s)/2)}M${P(x-d*(e-(1-s)/2),y-(1-s)/2-(e-s)/2)}L${P(x+d*(1-s)/2+d*(e-s)/2,y+e-(1-s)/2)}" fill="none" stroke="#e0bd72" stroke-width=".5" stroke-dasharray="1.3 1" stroke-linecap="round"/></g>`};
+  return`<svg class="cov" viewBox="0 0 100 139.7" preserveAspectRatio="none" data-n="${n}"><defs>${g(0,'.75','.25','#17402d','#4b8f70','#1d4d37')}${g(1,'.25','.75','#113425','#356f55','#163d2b')}</defs>${QUILT.map(([x,y],i)=>one(x,y,i)).join('')}</svg>`}
+function big(c,n,s){const all=n>=PIECES;$('sv').innerHTML=n?`<div style="--t:${tint(n)}">${pic(all?c:{...c,n:t('오늘의 카드',"Today's card")},1)}${all?'':cover(c.id,n)}</div>`:'';$('sv').hidden=!n;$('sw').textContent=s||(all?`${c.n}, ${rar(c)}`:n?t(`어떤 카드일까요? ${Math.max(1,Math.round(n/PIECES*100))}% 열렸어요.`,`Which card is it? ${Math.max(1,Math.round(n/PIECES*100))}% open.`):t(`${cfg().show}점부터 카드가 한 조각씩 열려요.`,`From ${cfg().show} points the card opens piece by piece.`));$('show').showModal()}
 
 /* ---------- render ---------- */
 function put(id,h){if(last[id]!==h){last[id]=h;$(id).innerHTML=h}}
