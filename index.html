@@ -52,7 +52,7 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .say{flex:1;min-width:0}#ty{display:inline-block;background:linear-gradient(100deg,var(--green),color-mix(in srgb,var(--green) 78%,var(--d2)));color:#fff;border-radius:9px;padding:3px 9px;font-size:.8125rem;font-weight:700;line-height:1.35;margin-bottom:7px}.say h2{text-wrap:balance;word-break:keep-all;font-size:1.1875rem;font-weight:700;letter-spacing:-.015em;line-height:1.3}#play{margin-top:10px;min-height:48px}
 .say p{color:var(--sub);margin-top:4px;font-size:.9375rem;line-height:1.4;word-break:keep-all}
 .grp{background:var(--cell);border-radius:18px;overflow:hidden;box-shadow:var(--s1);transition:box-shadow .2s}
-.cap{font-size:1.25rem;font-weight:700;margin:28px 0 9px;letter-spacing:-.01em}
+
 .cell{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;position:relative}
 .pad{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px}.pad .btn{min-height:60px;font-size:1.1875rem;border-radius:20px;font-variant-numeric:tabular-nums}
 .pad input{width:100%;min-height:60px;border:0;border-radius:20px;background:var(--cell);box-shadow:var(--s1);text-align:center;padding:0 6px;transition:box-shadow .2s}.pad input:focus{outline:0;box-shadow:0 0 0 2px var(--green),0 10px 22px -10px rgba(29,74,52,.4)}.pad #amt:placeholder-shown{font-size:1.0625rem;font-weight:400}
@@ -74,28 +74,43 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
 #past{display:flex;align-items:center;gap:10px;background:var(--cell);border-radius:22px;padding:6px 6px 6px 16px;margin-bottom:10px;font-weight:600;box-shadow:var(--s1)}#past span{flex:1}
 #past .btn{width:auto;min-height:44px}#past{margin-right:52px;min-height:56px;margin-top:-6px}body:has(#lock:not([hidden])) #past{margin-right:104px}
 #net{background:var(--cell);box-shadow:var(--s1);border-radius:18px;padding:12px 16px;margin-bottom:12px}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--s3);z-index:5}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:5px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--s3);z-index:5}
 nav button{min-height:50px;border-radius:27px;font-size:.75rem;font-weight:600;color:#6f6a60;display:grid;place-items:center;align-content:center;gap:1px;padding:0}
 nav svg{width:24px;height:24px}nav button[aria-current]{color:var(--green);background:color-mix(in srgb,var(--d2) 20%,#fff)}
-.wk{display:flex;flex-wrap:wrap;align-items:center}#v1 .cap,#v2 .cap{margin:0;min-height:44px;display:flex;align-items:center;font-size:1.5rem;flex:1 0 calc(100% - 104px);margin-right:104px}.wk .seg{margin:8px auto 0 0}.wk .ib{margin-top:8px}
-#tot{color:var(--sub);margin:6px 0 12px}#span button{min-height:36px;padding:0 12px;font-size:.9375rem}@media(max-height:700px){#tot{margin:2px 0 8px}#v1 .hc{padding-top:12px}#v1 .key{margin-top:6px}}
-.hc{border-radius:26px;box-shadow:var(--s2);padding:18px 0 8px;--pb:#2a5db0;--py:#ffcb05;--pr:#e3350d}
-.hd{display:flex;align-items:flex-start;gap:12px;padding:0 18px 0 20px}.hs{flex:1}#sd{color:var(--sub);font-weight:600;font-size:1rem}
+.cap{margin:0;min-height:44px;display:flex;align-items:center;font-size:1.5rem;font-weight:700;letter-spacing:-.01em;margin-right:104px;flex:none}
+.wk{display:flex;align-items:center;margin:4px 0 8px;flex:none}.wk #tot{flex:1;text-align:center;color:var(--sub);font-weight:600;font-size:.9375rem;line-height:1.25}
+.fit{display:flex;flex-direction:column;min-height:0}.fit>*{flex:none}.strip{background:var(--cell);border-radius:20px;box-shadow:var(--s1);padding:10px 12px 10px 18px;margin-top:10px}.i3.strip{flex:none}
+#span button{min-height:36px;padding:0 12px;font-size:.9375rem}
+#v1 .hc{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:26px;box-shadow:var(--s2);padding:16px 0 8px;background:linear-gradient(105deg,color-mix(in srgb,var(--d2) 22%,#fff),#fff 46%)}#v1 .hc>*{flex:none}
+.hd{display:flex;align-items:center;gap:12px;padding:0 18px 0 20px}.hs{flex:1}#sd,.wk #tot{white-space:nowrap}@media(max-width:350px){#sd{font-size:.875rem!important}.wk #tot{font-size:.8125rem!important}#span button{padding:0 9px}.hd{gap:9px!important;padding:0 12px 0 14px!important}#fix{padding:0 13px!important}#ml button{gap:10px!important;padding:0 12px!important}#ml button+button::before{left:29px!important}#ml .tx small{font-size:.8125rem!important;white-space:nowrap}#ml .pl{padding:4px 8px!important;font-size:.8125rem!important}}#sd{color:var(--sub);font-weight:600;font-size:1rem;line-height:1.3}#sc{position:relative;width:50px;aspect-ratio:733/1024;padding:0;border-radius:5px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(60,40,10,.1),0 6px 12px -5px rgba(40,30,10,.45)}#sc img{display:block;width:100%;height:100%;object-fit:cover}
 #sn{display:block;font:600 3.25rem/1.1 var(--num);letter-spacing:-.04em;font-variant-numeric:lining-nums}#fix{width:auto;min-height:44px;font-size:.9375rem;border-radius:22px;padding:0 16px}
 .mv{display:flex;gap:6px;overflow-x:auto;padding:6px 20px 10px;min-height:48px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}
-.mv span{flex:none;background:#eef3fb;border-radius:16px;padding:5px 12px;font-weight:600;font-size:.9375rem;line-height:22px;font-variant-numeric:tabular-nums}.mv .c{background:#fff4c4}.mv .m{background:#fdebe6;color:#a3230a}.mv .z{background:none;color:var(--sub);padding-inline:0}
-#chart{touch-action:pan-y;cursor:pointer;border-radius:12px;margin:0 6px;outline-offset:-2px;-webkit-user-select:none;user-select:none}#chart svg{display:block;width:100%;height:auto}#chart text{font-size:14px;font-weight:700;fill:var(--sub)}#chart .v{font-size:16px;fill:var(--ink)}#chart .on{fill:var(--ink)}#chart .v.on{font-size:20px}
-#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;padding:0 12px 8px;justify-items:center}#cal>span{font-size:.8125rem;font-weight:700;color:var(--sub);line-height:22px}
-#cal button{position:relative;width:clamp(36px,calc((100dvh - 580px)/6),42px);aspect-ratio:1;border-radius:50%;padding:0;font-size:.9375rem;font-weight:700;background:linear-gradient(to top,#a9ccfa var(--h),#eaf2fd var(--h))}
-#cal .n{color:#8b867b;background:#f4f2ec}#cal .won{background:radial-gradient(circle at 35% 25%,#ffe67a,#ffcb05 62%)}#cal .won::after{content:"";position:absolute;right:-5px;top:-5px;width:17px;height:17px;background:#e3350d;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 95%,50% 75%,19% 95%,29% 59%,0 36%,37% 34%)}
-#cal [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #2a5db0;z-index:1}
-.key{display:flex;align-items:center;gap:8px}.key i{width:22px;height:16px;border-radius:6px;background:#ffeb99;flex:none}
+.mv span{flex:none;background:color-mix(in srgb,var(--d2) 30%,#fff);border-radius:16px;padding:5px 12px;font-weight:600;font-size:.9375rem;line-height:22px;font-variant-numeric:tabular-nums}.mv .c{background:#fff4c4}.mv .m{background:#fdebe6;color:#a3230a}.mv .z{background:none;color:var(--sub);padding-inline:0}
+#v1 #chart{flex:1 1 0;min-height:0}#chart{touch-action:pan-y;cursor:pointer;border-radius:12px;margin:0 6px;outline-offset:-2px;-webkit-user-select:none;user-select:none}#chart svg{display:block;width:100%;height:100%}#chart text{font-size:14px;font-weight:700;fill:var(--sub)}#chart .v{font-size:16px;fill:var(--ink)}#chart .on{fill:var(--ink)}#chart .v.on{font-size:20px}
+#v1 #cal{flex:1 1 0;min-height:0}#cal{container-type:size;display:grid;grid-template-columns:repeat(7,1fr);align-content:space-evenly;padding:0 12px 6px;justify-items:center;align-items:center}#cal>span{font-size:.8125rem;font-weight:700;color:var(--sub);line-height:22px}
+#cal button{position:relative;width:min(12.4cqw,(100cqh - 24px)/6.75,54px);aspect-ratio:1;border-radius:50%;padding:0;font-size:.9375rem;font-weight:700;background:linear-gradient(to top,color-mix(in srgb,var(--b) 52%,#fff) var(--h),color-mix(in srgb,var(--b) 15%,#fff) var(--h))}
+#cal .n{color:#8b867b;background:#f4f2ec}#cal .won{color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 80%,var(--b)),var(--a) 60%)}#cal .won::before,#cal .won::after{content:"";position:absolute;right:-5px;top:-5px;width:17px;height:17px;background:#ffcb05;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 95%,50% 75%,19% 95%,29% 59%,0 36%,37% 34%)}#cal .won::before{background:#fff;width:23px;height:23px;right:-8px;top:-8px}
+#cal [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--green);z-index:1}
+
 .foot{color:var(--sub);font-size:.875rem;margin:8px 16px 0}
 .sec{font-size:.9375rem;font-weight:600;color:var(--sub);margin:20px 16px 7px}
-.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 12px;margin-top:16px}
-.alb button{align-self:start;padding:0;font-size:.875rem;font-weight:600;text-align:left;line-height:1.3}
-.alb img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:4.8%/3.45%;background:var(--fill);box-shadow:0 1px 2px rgba(40,30,10,.14),0 5px 10px -4px rgba(40,30,10,.18),0 16px 24px -14px rgba(40,30,10,.42)}
-.alb span{display:block}.alb small{display:block;font-size:.8125rem;color:var(--sub);font-weight:400}
+#bind{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border-radius:26px;box-shadow:var(--s2);padding:14px 14px 4px;margin-top:4px;touch-action:pan-y;background:linear-gradient(150deg,color-mix(in srgb,var(--d2) 24%,#fff),#fff 55%)}
+.alb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(var(--rows,3),minmax(0,1fr));justify-items:center;align-items:center}
+.alb>*{width:var(--cw,96px)}.alb .no{align-self:start;height:calc(var(--cw)*1.397);border-radius:5px;background:color-mix(in srgb,var(--d2) 9%,#fbfaf6);box-shadow:inset 0 1px 4px rgba(60,44,14,.13),inset 0 0 0 1px rgba(60,44,14,.05)}
+.alb button{align-self:start;padding:0;font-size:.8125rem;font-weight:700;text-align:left;line-height:1.3}
+.alb img{display:block;width:100%;height:auto;aspect-ratio:245/342;margin-bottom:6px;border-radius:4.8%/3.45%;background:var(--fill);box-shadow:0 1px 2px rgba(40,30,10,.14),0 5px 10px -4px rgba(40,30,10,.18),0 16px 24px -14px rgba(40,30,10,.42)}
+.alb span,.alb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alb small{font-size:.75rem;color:var(--sub);font-weight:400}.alb small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+#pager{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--sub);font-weight:600;font-size:.875rem;min-height:44px}#pager span{min-width:52px;text-align:center}
+.ball{display:block;flex:none;width:44px;height:44px}.ball.off{opacity:.38;filter:saturate(.35)}
+#rw{border-radius:26px;box-shadow:var(--s2);padding:18px 20px;margin-top:4px;background:linear-gradient(105deg,color-mix(in srgb,var(--d2) 24%,#fff),#fff 62%)}#rw small{display:block;color:var(--sub);font-weight:600;font-size:1rem}#rw>b{display:block;font:600 clamp(3rem,17vw,4.5rem)/1.05 var(--num);letter-spacing:-.045em;font-variant-numeric:lining-nums}
+#rw .go{display:flex;align-items:center;gap:10px;margin:10px 0 8px}#rw .go .ball{width:34px;height:34px}.go .bar{flex:1;position:relative;height:12px;border-radius:6px;background:#ece7dc;box-shadow:inset 0 1px 2px rgba(50,38,10,.14)}.go .bar i{position:absolute;inset:0 auto 0 0;min-width:12px;border-radius:6px;background:linear-gradient(90deg,var(--d2),var(--d1));transition:width .6s}
+#rw h2{font-size:1.1875rem;letter-spacing:-.015em;line-height:1.3}#rw p{color:var(--sub);font-size:.9375rem}
+#ml{flex:1 1 0;min-height:0;margin-top:10px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));border-radius:26px;box-shadow:var(--s2);padding:4px 0}
+#ml button{position:relative;display:flex;align-items:center;gap:14px;padding:0 16px;text-align:left;min-height:0}#ml button+button{border-top:1px solid var(--line)}#ml button+button::before{content:"";position:absolute;left:36px;top:calc(-50% + 24px);height:calc(100% - 48px);border-left:4px dotted var(--line)}#ml button.on::before{border-left-style:solid!important;border-color:var(--d2)!important}
+#ml .tx{flex:1;min-width:0}#ml .tx b{display:block;font-size:1.0625rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ml .tx small{display:block;color:var(--sub);font-size:.875rem;line-height:1.3}
+#ml .pl{flex:none;border-radius:12px;padding:5px 10px;font-weight:700;font-size:.875rem;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--sub);background:var(--fill)}#ml .pl.go{background:color-mix(in srgb,var(--d2) 22%,#fff);color:var(--green)}#ml .pl.ok{background:var(--green);color:#fff}
+#mile{text-align:center}#mile .bd{padding-top:34px}#mile .ball{width:min(190px,46vw);height:auto;margin:0 auto 20px;filter:drop-shadow(0 18px 20px rgba(40,30,10,.3));animation:turn .9s cubic-bezier(.2,.9,.3,1.1)}#mile h2{font-size:1.75rem;letter-spacing:-.02em}#mile p{margin:6px 0 20px;color:var(--sub);white-space:pre-line}
+#msec{scroll-margin-top:64px}.ms .ball{width:30px;height:30px}.cell.ms input:not([type=checkbox]).mn{flex:none;width:84px;text-align:left;font-weight:600;font-variant-numeric:tabular-nums}
 dialog{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:calc(100dvh - 28px);margin:auto auto 0;border-radius:28px 28px 0 0;box-shadow:0 -12px 48px rgba(20,16,6,.22);background-color:var(--bg);color:var(--ink);overflow:auto}
 dialog::backdrop{background:rgba(24,22,16,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 dialog[open]{animation:up .3s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
@@ -119,12 +134,12 @@ textarea{width:100%;border:0;background:none;padding:12px 16px;display:block;res
 #toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:#14120f;color:#fff;border-radius:26px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;min-height:52px;width:max-content;max-width:calc(100vw - 32px);z-index:9;line-height:1.25;box-shadow:0 2px 6px rgba(20,16,6,.2),0 18px 36px -10px rgba(20,16,6,.5)}
 #toast button{color:#e6c583;font-weight:600;min-height:44px;padding:0 12px;flex:none}
 @media(max-width:759px){
-body[data-tab="0"]{height:100dvh;display:flex;flex-direction:column}
-body[data-tab="0"] main{flex:1;width:100%;display:flex;flex-direction:column;padding-bottom:calc(74px + max(10px,env(safe-area-inset-bottom)))}
-#v0:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+body{height:100dvh;display:flex;flex-direction:column}
+main{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;padding-bottom:calc(74px + max(10px,env(safe-area-inset-bottom)))}
+.fit{flex:1;margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:0 max(16px,env(safe-area-inset-left)) 2px;overflow:hidden auto}#v0:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
 #hero{flex:1;min-height:0}#hero>*{flex:none}#hero .dial{width:93%;align-self:center;flex:1 1 0;min-height:0;aspect-ratio:auto;margin:4px 0 10px}
-@media(max-height:700px){body[data-tab="0"] main{padding-bottom:calc(68px + max(10px,env(safe-area-inset-bottom)))}#hero{gap:8px}#hero .dial{margin:0 0 4px}.nx{padding:10px 14px 10px 10px;gap:14px}.say h2{font-size:1.0625rem}.say p{margin-top:2px;font-size:.875rem}#play{margin-top:6px;min-height:44px}.pad .btn,.pad input{min-height:52px}#logb{margin-top:8px;min-height:54px;padding-block:4px}.i3 b{font-size:1.1875rem}#ty{margin-bottom:4px;font-size:.75rem;padding:2px 8px}nav button{min-height:46px}}}
-@media(min-width:760px){#v0{max-width:560px;margin:auto}#hero{gap:18px;padding:8px 0 18px}main{padding-top:16px}
+@media(max-height:700px){.strip{padding-block:4px;margin-top:8px}.wk{margin:0 0 6px}#v1 .hc{padding:10px 0 4px}#sn{font-size:2.625rem}.mv{min-height:40px;padding:4px 20px 4px}.mv span{padding:3px 11px}#bind{padding:10px 12px 0}#rw{padding:12px 16px}#rw small{font-size:.875rem}#rw>b{font-size:2.75rem}#rw .go{margin:6px 0 4px}#rw h2{font-size:1.0625rem}#rw p{font-size:.875rem}#ml{margin-top:8px}#ml .ball{width:38px;height:38px}#ml button+button::before{left:33px;top:calc(-50% + 20px);height:calc(100% - 40px)}main{padding-bottom:calc(68px + max(10px,env(safe-area-inset-bottom)))}#hero{gap:8px}#hero .dial{margin:0 0 4px}.nx{padding:10px 14px 10px 10px;gap:14px}.say h2{font-size:1.0625rem}.say p{margin-top:2px;font-size:.875rem}#play{margin-top:6px;min-height:44px}.pad .btn,.pad input{min-height:52px}#logb{margin-top:8px;min-height:54px;padding-block:4px}.i3 b{font-size:1.1875rem}#ty{margin-bottom:4px;font-size:.75rem;padding:2px 8px}nav button{min-height:46px}}}
+@media(min-width:760px){.fit{max-width:560px;margin:auto;height:calc(100dvh - 116px);min-height:540px}#v0{max-width:560px;margin:auto}#hero{gap:18px;padding:8px 0 18px}main{padding-top:16px}
 dialog{margin:auto;border-radius:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -140,13 +155,13 @@ dialog{margin:auto;border-radius:28px}}
 <div class="say" aria-live="polite"><span id="ty"></span><h2 id="h"></h2><p id="p"></p><button class="btn p" id="play" hidden></button></div></div>
 <form id="entry" autocomplete="off"><div class="pad"><button type="button" class="btn d" id="minus"></button><input id="amt" type="number" inputmode="numeric" min="1" max="500" step="1" data-phko="Points" data-phen="Points"><button class="btn" id="plus"></button></div></form></div>
 <button id="logb"><span class="i3" id="i3"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></section>
-<section id="v1" hidden><div class="wk"><h3 class="cap" id="wt"></h3><div class="seg" id="span"><button data-n="7" data-ko="Week" data-en="Week"></button><button data-n="30" data-ko="Month" data-en="Month"></button></div><button class="ib" id="older"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="newer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<p id="tot"></p><div class="grp hc"><div class="hd"><div class="hs" aria-live="polite"><p id="sd"></p><b id="sn"></b></div><button class="btn" id="fix" data-ko="Edit" data-en="Edit"></button></div>
-<div class="mv" id="mv"></div><div id="chart" role="slider" tabindex="0" aria-orientation="horizontal"></div><div id="cal" hidden></div></div>
-<p class="foot key"><i></i><span id="kw"></span></p></section>
-<section id="v2" hidden><h3 class="cap" id="ac"></h3><p data-ko="목표를 채운 날마다 그날의 카드를 받아요." data-en="Every day you reach the goal, you win that day's card." style="color:var(--sub)"></p><div class="alb" id="alb"></div></section>
+<section id="v1" class="fit" hidden><h3 class="cap" id="wt"></h3><div class="wk"><div class="seg" id="span"><button data-n="7" data-ko="Week" data-en="Week"></button><button data-n="30" data-ko="Month" data-en="Month"></button></div><p id="tot"></p><button class="ib" id="older"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="newer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="grp hc"><div class="hd"><button id="sc"></button><div class="hs" aria-live="polite"><p id="sd"></p><b id="sn"></b></div><button class="btn" id="fix" data-ko="Edit" data-en="Edit"></button></div>
+<div class="mv" id="mv"></div><div id="chart" role="slider" tabindex="0" aria-orientation="horizontal"></div><div id="cal" hidden></div></div><div class="i3 strip" id="hs3"></div></section>
+<section id="v2" class="fit" hidden><h3 class="cap" id="ac"></h3><div id="bind"><div class="alb" id="alb"></div><div id="pager"><button class="ib" id="pp0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="pn" aria-live="polite"></span><button class="ib" id="pp1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="i3 strip" id="cs3"></div></section>
+<section id="v3" class="fit" hidden><h3 class="cap">Rewards</h3><div id="rw"></div><div class="grp" id="ml"></div><div class="i3 strip" id="ms3"></div></section>
 </main>
-<nav id="tabs"><button data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8.500l1.200 2.400 2.600.3-1.900 1.800.5 2.600-2.400-1.300-2.400 1.300.5-2.600-1.900-1.800 2.600-.3z" fill="currentColor" stroke="none"/></svg><span data-ko="Today" data-en="Today"></span></button><button data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span data-ko="History" data-en="History"></span></button><button data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.500" y="6" width="10" height="14" rx="2" transform="rotate(-8 8 13)"/><path d="M12 4.500l6.500 1.200a2 2 0 011.600 2.300L18.200 18a2 2 0 01-2.200 1.600"/></svg><span data-ko="Cards" data-en="Cards"></span></button></nav>
+<nav id="tabs"><button data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8.500l1.200 2.400 2.600.3-1.900 1.800.5 2.600-2.400-1.300-2.400 1.300.5-2.600-1.900-1.800 2.600-.3z" fill="currentColor" stroke="none"/></svg><span data-ko="Today" data-en="Today"></span></button><button data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span data-ko="History" data-en="History"></span></button><button data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.500" y="6" width="10" height="14" rx="2" transform="rotate(-8 8 13)"/><path d="M12 4.500l6.500 1.200a2 2 0 011.600 2.300L18.200 18a2 2 0 01-2.200 1.600"/></svg><span data-ko="Cards" data-en="Cards"></span></button><button data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.500A3.500 3.500 0 0 0 7.500 11M17 6h3v1.500a3.500 3.500 0 0 1-3.500 3.500M12 15v5M8 20h8"/></svg><span data-ko="Rewards" data-en="Rewards"></span></button></nav>
 <div id="toast" role="status" hidden><span></span><button id="undo" data-ko="Undo" data-en="Undo"></button></div>
 
 <dialog id="cfg" aria-labelledby="ct"><div class="bh"><h2 id="ct" data-ko="Settings" data-en="Settings"></h2><button data-close data-ko="Done" data-en="Done"></button></div><div class="bd">
@@ -155,6 +170,7 @@ dialog{margin:auto;border-radius:28px}}
 <div class="cell"><span data-ko="언어" data-en="Language"></span><div class="seg" id="lang"><button data-l="ko">한국어</button><button data-l="en">English</button></div></div></div>
 <p class="sec" data-ko="Goal & Carry" data-en="Goal and carry-over"></p><div class="grp"><div id="nums"></div>
 <div class="cell" style="border-top:1px solid var(--line)"><label for="c-ap" data-ko="게임을 한 날도 이월" data-en="Carry over even after playing"></label><input type="checkbox" role="switch" id="c-ap"></div></div><p class="foot" id="ex"></p>
+<p class="sec" id="msec" data-ko="Rewards" data-en="Rewards"></p><div class="grp" id="mrows"></div><p class="foot" data-ko="지금까지 모은 점수가 이만큼 되면 받는 상이에요." data-en="What is won once all the points ever collected reach this."></p>
 <p class="sec" data-ko="Today" data-en="Today"></p><div class="grp"><div class="cell"><label for="c-so"><span data-ko="시작 점수" data-en="Starting points"></span><small id="sohint"></small></label><div class="st"><button data-so="-1">–</button><input type="number" inputmode="numeric" id="c-so" min="0"><button data-so="1">+</button></div></div></div>
 <p class="sec" data-ko="Parent PIN" data-en="Parent PIN"></p><div class="grp"><div class="cell"><label for="c-pin" data-ko="숫자 4자리" data-en="4 digits"></label><input id="c-pin" inputmode="numeric" maxlength="4" autocomplete="off" data-phko="없음" data-phen="None"></div></div><p class="foot" id="pinmsg" data-ko="PIN을 정하면 점수를 바꿀 때 물어봐요." data-en="If set, it is asked before points change."></p>
 <p class="sec" data-ko="Backup" data-en="Backup"></p><div class="grp"><textarea id="rs" rows="2" aria-label="Backup" data-phko="복원하려면 백업 내용을 붙여 넣으세요" data-phen="To restore, paste a backup here"></textarea></div>
@@ -166,6 +182,7 @@ dialog{margin:auto;border-radius:28px}}
 <dialog id="logd" aria-labelledby="lh"><div class="bh"><h2 id="lh"></h2><button data-close data-ko="닫기" data-en="Close"></button></div><div class="bd"><div class="grp" id="log"></div></div></dialog>
 <dialog id="show" aria-labelledby="sw"><div class="bh"><h2></h2><button data-close data-ko="닫기" data-en="Close"></button></div><div class="bd"><div class="vc" id="sv"></div><p id="sw" style="font-weight:600"></p></div></dialog>
 <dialog id="party" aria-labelledby="ph"><div class="bd"><div class="vc" id="pg"></div><h2 id="ph"></h2><p id="pp"></p><button class="btn p" id="now" data-ko="Let's Play!" data-en="Let's Play!"></button><button class="link" data-close style="width:100%;margin-top:6px" data-ko="나중에" data-en="Later"></button></div></dialog>
+<dialog id="mile" aria-labelledby="mh"><div class="bd"><div id="mb"></div><h2 id="mh"></h2><p id="mp"></p><button class="btn p" id="mgo" data-ko="Rewards 보기" data-en="See rewards"></button><button class="link" data-close style="width:100%;margin-top:6px" data-ko="닫기" data-en="Close"></button></div></dialog>
 
 <script src="cards.js?v=2"></script>
 <script>
@@ -184,11 +201,11 @@ const today=()=>key(new Date()),isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const fmt=(k,o)=>dt(k).toLocaleDateString(ko()?'ko-KR':'en-GB',o),long=k=>fmt(k,{weekday:'long',day:'numeric',month:'long'});
 
 /* ---------- state ---------- */
-const DEF={name:'',game:'',goal:50,from:40,max:10,show:28,ap:true,pin:'',lang:'ko'};
+const DEF={name:'',game:'',goal:50,from:40,max:10,show:28,ap:true,pin:'',lang:'ko',m1:1000,m2:2500,m3:5000,m4:10000,g1:'',g2:'',g3:'',g4:''};
 let base={cfg:{},days:{}},S=base,pend=[],ready=false,view=null,week=0,span=7,sel=null,plot=null,tab=0,shown=null,last={},openUntil=0,day0=today();
 const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=isO(b[k])?merge(isO(o[k])?o[k]:{},b[k]):b[k];return o};
-const cfg=()=>{const c={...DEF,...S.cfg};for(const[k,lo]of[['goal',5],['from',0],['max',0],['show',0]])c[k]=num(c[k],lo,500,DEF[k]);return c};
+const cfg=()=>{const c={...DEF,...S.cfg};for(const[k,lo]of[['goal',5],['from',0],['max',0],['show',0]])c[k]=num(c[k],lo,500,DEF[k]);for(const i of[1,2,3,4])c['m'+i]=num(c['m'+i],10,1e6,DEF['m'+i]);return c};
 const ko=()=>S.cfg.lang!=='en',t=(k,e)=>ko()?k:e;
 const gameOf=c=>c.game||t('포켓몬 카드게임','the Pokemon card game');
 
@@ -209,6 +226,22 @@ function compute(){
   }
   return out;
 }
+
+/* ---------- milestones: every point ever earned, each counted once (carried points were already counted the day before) ---------- */
+const net1=d=>d.total-d.start,big3=n=>Number(n).toLocaleString('en-GB');
+function life(A,c){
+  const ms=[1,2,3,4].map(i=>({p:c['m'+i],g:String(c['g'+i]||'').slice(0,40)})).sort((a,b)=>a.p-b.p).map((m,b)=>({...m,b,day:null})),ks=Object.keys(A),at=[];
+  let sum=0;for(const k of ks){sum=Math.max(0,sum+net1(A[k]));at.push(sum);for(const m of ms)if(!m.day&&sum>=m.p)m.day=k}
+  const n=Math.min(30,ks.length),avg=n?(sum-(at[at.length-1-n]||0))/n:0,next=ms.find(m=>!m.day),left=next?next.p-sum:0,d=n>2&&avg>0?Math.ceil(left/avg):0;
+  let run=0,best=0;for(const k of ks){run=A[k].won?run+1:0;best=Math.max(best,run)}
+  return{sum,ms,next,left,avg,best,got:ms.filter(m=>m.day).length,eta:next&&d&&d<1100?plus(today(),d):null}}
+const BALL=[['몬스터볼','Poke Ball'],['슈퍼볼','Great Ball'],['하이퍼볼','Ultra Ball'],['마스터볼','Master Ball']],ballName=b=>t(...BALL[b]);
+function ball(b,off){const top=['#e3350d','#2f7fd6','#2b2b30','#7a3fb0'][b],mark=['',
+  '<path d="M9.500 13.500 15 19.500 11 23 5.800 18.500zM38.500 13.500 33 19.500 37 23 42.200 18.500z" fill="#e3350d"/>',
+  '<path d="M13.500 8.500h5V24h-5zM29.500 8.500h5V24h-5z" fill="#ffcb05"/>',
+  '<circle cx="12.500" cy="14.500" r="4.600" fill="#f27cc0"/><circle cx="35.500" cy="14.500" r="4.600" fill="#f27cc0"/><path d="M19.500 16V9.500l4.500 4 4.500-4V16" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>'][b];
+  return`<svg class="ball${off?' off':''}" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24a21 21 0 0 1 42 0z" fill="${top}"/><path d="M3 24a21 21 0 0 0 42 0z" fill="#fff"/>${mark}<path d="M10 14a17 17 0 0 1 9-7.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="21" fill="none" stroke="#1b1a18" stroke-width="2.600"/><path d="M3 24h42" stroke="#1b1a18" stroke-width="3.400"/><circle cx="24" cy="24" r="6.500" fill="#fff" stroke="#1b1a18" stroke-width="3"/></svg>`}
+const strip=(id,q)=>put(id,q.map(([a,b])=>`<span><small>${a}</small><b>${b}</b></span>`).join(''));
 
 /* ---------- saving: shared store on claude.ai, this phone otherwise ---------- */
 const LS='card-quest-v1';let store;
@@ -291,29 +324,34 @@ const row=(e,del)=>`<div class="cell"><span>${(e.p<0?t('점수 빼기','Points t
 function curve(p,f){const n=p.length;if(!n)return'';const g=p.slice(1).map((q,i)=>(q[1]-p[i][1])/(q[0]-p[i][0])),m=p.map((_,i)=>{const a=g[i-1],b=g[i];return a==null?(b||0)*.6:b==null?a*.6:a*b<=0?0:2*a*b/(a+b)});
   return p.map((q,i)=>{if(!i)return`M${f(q[0])} ${f(q[1])}`;const o=p[i-1],h=(q[0]-o[0])*.42;return`C${f(o[0]+h)} ${f(o[1]+m[i-1]*h)} ${f(q[0]-h)} ${f(q[1]-m[i]*h)} ${f(q[0])} ${f(q[1])}`}).join('')}
 /* one line, one axis: each day's total against the goal; days before the first record are left out */
+const hue=k=>{const T=typeOf(cardOf(k));return`--a:${T.i};--b:${T.d[1]}`};
 function chart(A,W,goal){
   const ds=W.filter(k=>A[k]);if(!A[sel]||!W.includes(sel))sel=ds.at(-1)||null;
   const d=A[sel],box=$('chart'),cal=$('cal'),mon=span===30;box.hidden=mon;cal.hidden=!mon;
-  const w=Math.max(260,box.clientWidth||340),h=Math.round(Math.min(310,Math.max(186,innerHeight-530))),P=30,Tp=44,B=54,top=Math.max(goal,...ds.map(k=>A[k].total));
+  $('fix').disabled=!sel||!ready;$('sd').textContent=sel?(sel===today()?'Today, ':'')+fmt(sel,{weekday:'short',day:'numeric',month:ko()?'long':'short'}):t('아직 기록이 없어요.','No points yet.');$('sn').textContent=d?d.total:0;
+  const w=Math.max(260,box.clientWidth||340),h=Math.max(130,Math.round(box.clientHeight)||230),P=30,Tp=44,B=50,top=Math.max(goal,...ds.map(k=>A[k].total));
   const x=k=>P+(w-P*2)*W.indexOf(k)/(W.length-1),y=v=>Tp+(h-Tp-B-14)*(1-v/top),f=v=>v.toFixed(1);
   if(mon){const D=dt(W[0]),n=new Date(D.getFullYear(),D.getMonth()+1,0).getDate(),wd=Array.from({length:7},(_,i)=>new Date(2023,0,1+i).toLocaleDateString(ko()?'ko-KR':'en-GB',{weekday:ko()?'short':'narrow'}));
-    put('cal',wd.map(q=>`<span aria-hidden="true">${q}</span>`).join('')+'<i></i>'.repeat(D.getDay())+Array.from({length:n},(_,i)=>{const k=plus(W[0],i),q=A[k];return q?`<button class="${q.won?'won':''}" data-k="${k}" aria-pressed="${k===sel}" style="--h:${Math.round(Math.min(1,q.total/q.r.goal)*100)}%" aria-label="${long(k)}, ${pts(q.total)}${q.won?', '+t('목표 달성','goal reached'):''}">${i+1}</button>`:`<button class="n" disabled>${i+1}</button>`}).join(''))}
+    put('cal',wd.map(q=>`<span aria-hidden="true">${q}</span>`).join('')+'<i></i>'.repeat(D.getDay())+Array.from({length:n},(_,i)=>{const k=plus(W[0],i),q=A[k];return q?`<button class="${q.won?'won':''}" data-k="${k}" aria-pressed="${k===sel}" style="${hue(k)};--h:${Math.round(Math.min(1,q.total/q.r.goal)*100)}%" aria-label="${long(k)}, ${pts(q.total)}${q.won?', '+t('목표 달성','goal reached'):''}">${i+1}</button>`:`<button class="n" disabled>${i+1}</button>`}).join(''))}
   else{const pt=ds.map(k=>[x(k),y(A[k].total)]),line=curve(pt,f),area=pt.length>1?`${line}L${f(pt.at(-1)[0])} ${h-B}L${f(pt[0][0])} ${h-B}z`:'';
     const star=(a,b,z)=>`<path transform="translate(${f(a)} ${f(b)}) scale(${z})" d="M0-10 2.900-3.300 10-3 4.300 1.500 6.200 8.600 0 4.500-6.200 8.600-4.300 1.500-10-3-2.900-3.300z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
-    const dot=k=>{const q=A[k],on=k===sel,a=x(k),b=y(q.total),z=on?14:q.won?12:9,i=ds.indexOf(k),hi=j=>!ds[j]||A[ds[j]].total>q.total,low=!q.won&&ds.length>1&&hi(i-1)&&hi(i+1)&&b+36<h-B,ty=low?b+(on?37:30):b-(on?27:q.won?20:18);return`${on?`<circle cx="${f(a)}" cy="${f(b)}" r="22" fill="#2a5db0" opacity=".14"/>`:''}<circle cx="${f(a)}" cy="${f(b)}" r="${z}" fill="${q.won?'#ffb703':on?'var(--pb)':'#fff'}" stroke="${q.won||on?'#fff':'var(--pb)'}" stroke-width="${q.won||on?3:5}"/>${q.won?star(a,b,on?.72:.58):''}<text class="v${on?' on':''}" x="${f(a)}" y="${f(ty)}" text-anchor="middle">${q.total}</text>`};
-    put('chart',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="4" y="2" width="${w-8}" height="${f(y(goal)+2)}" rx="18" fill="#fff3bf"/><path d="${area}" fill="#dfecfd" opacity=".75"/><path d="${line}" fill="none" stroke="var(--pb)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>${ds.filter(k=>k!==sel).map(dot).join('')}${sel?dot(sel):''}
-${W.map(k=>`<text x="${f(x(k))}" y="${h-28}" text-anchor="middle"${k===sel?' class="on"':''}>${fmt(k,{weekday:'short'})}</text><text x="${f(x(k))}" y="${h-9}" text-anchor="middle"${k===sel?' class="on"':''}>${dt(k).getDate()}</text>`).join('')}</svg>`)}
+    const dot=k=>{const q=A[k],on=k===sel,a=x(k),b=y(q.total),z=on?14:q.won?12:9,C=typeOf(cardOf(k)).d[0],i=ds.indexOf(k),hi=j=>!ds[j]||A[ds[j]].total>q.total,low=!q.won&&ds.length>1&&hi(i-1)&&hi(i+1)&&b+36<h-B,ty=low?b+(on?37:30):b-(on?27:q.won?20:18);return`${on?`<circle cx="${f(a)}" cy="${f(b)}" r="22" fill="${C}" opacity=".18"/>`:''}<circle cx="${f(a)}" cy="${f(b)}" r="${z}" fill="${q.won?'#ffb703':on?C:'#fff'}" stroke="${q.won||on?'#fff':C}" stroke-width="${q.won||on?3:5}"/>${q.won?star(a,b,on?.72:.58):''}<text class="v${on?' on':''}" x="${f(a)}" y="${f(ty)}" text-anchor="middle">${q.total}</text>`};
+    put('chart',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${pt.length>1?`<linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="${f(pt[0][0])}" y1="0" x2="${f(pt.at(-1)[0])}" y2="0">${ds.map(k=>{const d=typeOf(cardOf(k)).d;return`<stop offset="${((x(k)-pt[0][0])/(pt.at(-1)[0]-pt[0][0])).toFixed(3)}" stop-color="${d[0]}"/>`}).join('')}</linearGradient>`:''}<linearGradient id="hf" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><rect x="4" y="2" width="${w-8}" height="${f(y(goal)+2)}" rx="18" fill="#fff3bf"/><path d="${area}" fill="url(#hg)" opacity=".2"/><path d="${area}" fill="url(#hf)"/><path d="${line}" fill="none" stroke="url(#hg)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>${ds.filter(k=>k!==sel).map(dot).join('')}${sel?dot(sel):''}
+${W.map(k=>`<text x="${f(x(k))}" y="${h-25}" text-anchor="middle"${k===sel?' class="on"':''}>${fmt(k,{weekday:'short'})}</text><text x="${f(x(k))}" y="${h-6}" text-anchor="middle"${k===sel?' class="on"':''}>${dt(k).getDate()}</text>`).join('')}</svg>`)}
   plot={ds,x,w};
-  $('fix').disabled=!sel||!ready;$('sd').textContent=sel?(sel===today()?'Today, ':'')+fmt(sel,{weekday:'short',day:'numeric',month:ko()?'long':'short'}):t('아직 기록이 없어요.','No points yet.');$('sn').textContent=d?d.total:0;
+  {const c=sel&&cardOf(sel),n=d?vis(d.total,d.r.goal,cfg().show,d.won):0,m=sel?c.id+n:'';$('sc').hidden=!sel;if(sel&&last.sc!==m){last.sc=m;$('sc').innerHTML=(n?pic({...c,n:''}):'')+(n<PIECES?`<span style="position:absolute;inset:0">${cover(c.id,n)}</span>`:'')}$('sc').onclick=()=>big(c,n);$('sc').ariaLabel=t('그날의 카드 보기',"Look at that day's card")}
   const es=sel?entries(S.days[sel]):[];
   put('mv',d?(d.start?`<span class="c">${S.days[sel]?.so!=null?t('Start','Start'):t('Carry','Carry')} +${Number(d.start)}</span>`:'')+es.map(e=>`<span class="${e.p<0?'m':''}">${pm(e.p)}</span>`).join('')||`<span class="z">${t('점수 변화가 없어요.','No change.')}</span>`:'');
   box.ariaLabel=t(`날짜별 점수, 목표 ${goal}점`,`Points by day, goal ${goal}`);box.ariaValueMin=0;box.ariaValueMax=Math.max(0,ds.length-1);box.ariaValueNow=Math.max(0,ds.indexOf(sel));box.ariaValueText=d?`${long(sel)}, ${pts(d.total)}${d.won?', '+t('목표 달성','goal reached'):''}`:'';
 }
+let page=0,got0=null;
+function mile(m){if(document.querySelector('dialog[open]'))return;$('mb').innerHTML=ball(m.b);$('mh').textContent=t(`${ballName(m.b)} 획득!`,`You got the ${ballName(m.b)}!`);$('mp').textContent=t(`모두 합쳐 ${big3(m.p)}점을 넘었어요!`,`${big3(m.p)} points in all!`)+'\n'+t('상: ','Reward: ')+(m.g||t('깜짝 선물','Surprise'));$('mile').showModal();navigator.vibrate?.([40,60,40])}
+const theme=T=>{const st=document.documentElement.style;for(const[k,v]of Object.entries({'--d1':T.d[0],'--d2':T.d[1],'--green':T.i,'--c1':T.c?.[0],'--c2':T.c?.[1]}))v?st.setProperty(k,v):st.removeProperty(k)};
 function render(){
   const T=today(),r0=ruleNow();if(T!==day0){day0=T;view=null;week=0;sel=null;shown=null}
   words();
   const c=cfg(),A=compute(),K=view||T,D=A[K]||{start:0,auto:0,total:0,r:ruleNow(),played:false},{r,total}=D,past=K!==T,open=total>=r.goal,game=gameOf(c);
-  document.body.dataset.tab=tab;[0,1,2].forEach(i=>$('v'+i).hidden=i!==tab);document.querySelectorAll('nav button').forEach((b,i)=>i===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.body.dataset.tab=tab;[0,1,2,3].forEach(i=>$('v'+i).hidden=i!==tab);document.querySelectorAll('nav button').forEach((b,i)=>i===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   /* card */
   const cd=cardOf(K),vi=ready?vis(total,r.goal,c.show,D.won):0;
   const np=vi&&noPic===cd.id,up=np?0:vi;put('card',vi?pic(cd,1):'');$('card').style.opacity=tint(vi);$('foil').style.opacity=vi===PIECES?.5:0;
@@ -321,7 +359,7 @@ function render(){
   $('hint').textContent=np?t('인터넷 연결을 확인해 주세요','Check your connection'):vi||!ready?'':t(`${c.show}점부터\n카드 등장`,`Card from\n${c.show} points`);$('slot').onclick=()=>big(cd,vi);
   /* score */
   $('num').textContent=total;$('num').className=String(total).length>2?'l':'';$('of').textContent=past?'Points':'Today';$('gl').textContent=t(`목표 ${r.goal}점`,`Goal ${r.goal}`);
-  $('day').hidden=past;$('day').textContent=long(K);{const T=typeOf(cd),st=document.documentElement.style;for(const[k,v]of Object.entries({'--d1':T.d[0],'--d2':T.d[1],'--green':T.i,'--c1':T.c?.[0],'--c2':T.c?.[1]}))v?st.setProperty(k,v):st.removeProperty(k);$('ty').textContent=t(T.n[0]+' 타입',T.n[1]+' type')}
+  $('day').hidden=past;$('day').textContent=long(K);{const T=typeOf(cd);theme(T);$('ty').textContent=t(T.n[0]+' 타입',T.n[1]+' type')}
   ring(Math.min(D.start,total),total,r,c.show);
   /* words */
   const next=carry(total,r,D.played),left=r.goal-total,nx=past?t('다음 날은','The next day'):t('내일은','Tomorrow');
@@ -339,17 +377,29 @@ function render(){
   $('wt').textContent=t('History','History');
   document.querySelectorAll('#span button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===span));
   $('newer').disabled=!week;$('older').disabled=!first||first>=W[0];
-  $('tot').textContent=mon?mf.toLocaleDateString('en-GB',{year:'numeric',month:'long'})+t(`, 목표 달성 ${W.filter(k=>A[k]?.won).length}일`,`, ${W.filter(k=>A[k]?.won).length} goals reached`):week?`${short(W[0])} – ${short(end)}`:t(`전체 기록 ${Object.keys(S.days).length}일, 목표 달성 ${Object.values(A).filter(d=>d.won).length}일`,`${Object.keys(S.days).length} days recorded, ${Object.values(A).filter(d=>d.won).length} goals reached`);
-  $('kw').textContent=mon?t('목표를 채운 날이에요. 날짜를 눌러 보세요.','Goal reached. Tap a day.'):t(`노란 칸에 닿으면 목표 ${r0.goal}점 달성!`,`Touch the yellow for ${r0.goal} points!`);
-  if(tab===1)chart(A,W,r0.goal);
+  const a0=dt(W[0]),mo=d=>d.toLocaleDateString('en-GB',{month:'short'});
+  $('tot').textContent=mon?`${mo(mf)} ${mf.getFullYear()}`:a0.getMonth()===dt(end).getMonth()?`${a0.getDate()}–${dt(end).getDate()} ${mo(a0)}`:`${a0.getDate()} ${mo(a0)} – ${dt(end).getDate()} ${mo(dt(end))}`;
+  const wd=W.filter(k=>A[k]),ws=wd.reduce((n,k)=>n+net1(A[k]),0);
+  if(tab===1){strip('hs3',[['Goals',wd.filter(k=>A[k].won).length],['Average',wd.length?Math.round(wd.reduce((n,k)=>n+A[k].total,0)/wd.length):0],['Points',(ws>0?'+':ws<0?'–':'')+big3(Math.abs(ws))]]);chart(A,W,r0.goal);if(sel)theme(typeOf(cardOf(sel)))}
   /* album */
   const own=new Map();for(const k of Object.keys(A).reverse())if(A[k].won){const x=cardOf(k);own.has(x.id)?own.get(x.id).n++:own.set(x.id,{x,k,n:1})}
-  $('ac').textContent=t(`My Cards ${own.size}장`,own.size===1?'1 card':`${own.size} cards`);
-  if(tab===2)put('alb',[...own.values()].map(({x,k,n})=>`<button data-c="${x.id}" data-k="${k}">${pic(x)}<span>${esc(x.n)}</span><small>${rar(x)}${n>1?' ×'+n:''}</small></button>`).join(''));
+  $('ac').textContent='My Cards';
+  if(tab===2){const L=[...own.values()];strip('cs3',[['Cards',L.length],['Types',new Set(L.map(o=>o.x.t)).size+' / '+Object.keys(TYPE).length],['To find',big3(CARDS.length-L.length)]]); // filled before the page is measured
+    const box=$('alb'),H=box.clientHeight||480,wd=box.clientWidth||320,rows=Math.max(1,Math.min(4,Math.floor(H/160))),cw=Math.floor(Math.min(wd/3-10,(H/rows-46)/1.397)),per=rows*3,pages=Math.max(1,Math.ceil(L.length/per));
+    page=Math.min(page,pages-1);box.style.setProperty('--rows',rows);box.style.setProperty('--cw',cw+'px');
+    put('alb',Array.from({length:per},(_,i)=>{const o=L[page*per+i];if(!o)return'<div class="no"></div>';const{x,k,n}=o;return`<button data-c="${x.id}" data-k="${k}">${pic(x)}<span>${esc(x.n)}</span><small><i style="background:${typeOf(x).d[0]}"></i>${rar(x)}${n>1?' ×'+n:''}</small></button>`}).join(''));
+    $('pn').textContent=L.length?`${page+1} / ${pages}`:t('50점을 채우면 첫 카드를 받아요','Reach the goal to win your first card').replace('50',r0.goal);$('pp0').disabled=!page;$('pp1').disabled=page>=pages-1;$('pp0').hidden=$('pp1').hidden=pages<2;}
+  /* rewards */
+  const Z=life(A,c);
+  if(tab===3){const nm=Z.next,lo=nm?.b?Z.ms[nm.b-1].p:0,pc=nm?Math.max(0,Math.min(1,(Z.sum-lo)/(nm.p-lo))):1;
+    put('rw',`<small>Total Points</small><b>${big3(Z.sum)}</b><div class="go">${nm?.b?ball(nm.b-1):''}<div class="bar"><i style="width:${(pc*100).toFixed(1)}%"${pc?'':' hidden'}></i></div>${ball(nm?nm.b:3)}</div><h2>${nm?t(`${ballName(nm.b)}까지 ${big3(Z.left)}점`,`${big3(Z.left)} to the ${ballName(nm.b)}`):t('마스터볼까지 모두 모았어요!','Every ball collected!')}</h2><p>${Z.eta?t(`이대로면 ${fmt(Z.eta,{...(Z.eta.slice(0,4)!==T.slice(0,4)?{year:'numeric'}:{}),month:'long',day:'numeric'})}쯤 도착해요.`,`At this pace, around ${fmt(Z.eta,{day:'numeric',month:'long',year:'numeric'})}.`):nm?t('매일 모은 점수가 여기에 쌓여요.','Every point earned adds up here.'):''}</p>`);
+    put('ml',Z.ms.map(m=>`<button class="${m.day?'on':''}">${ball(m.b,!m.day&&m!==nm)}<span class="tx"><b>${esc(m.g||t('깜짝 선물','Surprise'))}</b><small>${ballName(m.b)}, ${big3(m.p)}</small></span><span class="pl ${m.day?'ok':m===nm?'go':''}">${m.day?fmt(m.day,{day:'numeric',month:'short'}):big3(m.p-Z.sum)+t(' 남음',' to go')}</span></button>`).join(''));
+    strip('ms3',[['Days',big3(Object.keys(S.days).filter(k=>entries(S.days[k]).length).length)],['Goals',big3(Object.values(A).filter(d=>d.won).length)],['Best streak',Z.best]])}
   $('gear').disabled=!ready;
   const lk=$('lock'),un=Date.now()<openUntil;lk.hidden=!c.pin;lk.ariaLabel=un?t('잠그기','Lock now'):t('잠금 풀기','Unlock');
   if(last.lk!==un){last.lk=un;lk.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 11V7q0-4 4-4t4 4${un?'':'v4'}"/><rect x="5" y="11" width="14" height="10" rx="2.500" fill="currentColor"/></svg>`}
-  if(ready){const was=shown;shown={k:K,t:total};if(was&&was.k===K&&!past&&open&&was.t<r.goal&&!D.played)party(game,next,cd)}
+  if(ready){const was=shown;shown={k:K,t:total};if(was&&was.k===K&&!past&&open&&was.t<r.goal&&!D.played)party(game,next,cd);
+    if(got0!=null&&Z.got>got0){const m=Z.ms[Z.got-1];if($('party').open)$('party').addEventListener('close',()=>{if(tab!==3)mile(m)},{once:true});else mile(m)}got0=Z.got}
 }
 // the dial: carried points in gold, today's in the colours of the day's card, a ball that rolls to the score, small beads where the card and the carry-over begin
 function ring(g,n,r,show){const R=138,C=2*Math.PI*R,q=v=>Math.min(1,v/r.goal),at=v=>{const a=q(v)*2*Math.PI-Math.PI/2;return[(160+R*Math.cos(a)).toFixed(1),(160+R*Math.sin(a)).toFixed(1)]};
@@ -390,7 +440,10 @@ $('chart').onkeydown=e=>{const n={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp
 $('fix').onclick=()=>{if(!sel)return;view=sel===today()?null:sel;tab=0;render();scrollTo(0,0)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;render()}};
 $('span').onclick=e=>{const b=e.target.closest('[data-n]');if(b){span=+b.dataset.n;week=0;sel=null;render()}};
-addEventListener('resize',()=>tab===1&&render());
+addEventListener('resize',()=>tab&&render());
+const turn=n=>{page=Math.max(0,page+n);render()};$('pp0').onclick=()=>turn(-1);$('pp1').onclick=()=>turn(1);
+{let x0=null;$('bind').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('bind').addEventListener('touchend',e=>{const d=x0==null?0:e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)turn(d<0?1:-1)})}
+$('mgo').onclick=()=>{$('mile').close();tab=3;render()};$('ml').onclick=e=>{if(e.target.closest('button'))parent(()=>{fillCfg();$('cfg').showModal();$('msec').scrollIntoView()})};
 $('logb').onclick=()=>$('logd').showModal();
 $('back').onclick=()=>{view=null;render()};
 $('older').onclick=()=>{week++;sel=null;render()};$('newer').onclick=()=>{week=Math.max(0,week-1);sel=null;render()};
@@ -405,9 +458,11 @@ sl.onpointerleave=sl.onpointercancel=()=>['--rx','--ry','--fx'].forEach(p=>sl.st
 /* ---------- settings ---------- */
 const NUMS=[['goal','목표 점수','Points to unlock',5],['from','이 점수를 넘으면 이월','Carry over only above',0],['max','최대 이월 점수','Most that can carry over',0],['show','카드가 보이기 시작','Card starts to appear at',0]];
 function numRows(){const c=cfg();$('nums').innerHTML=NUMS.map(([k,a,b,lo])=>`<div class="cell"><label for="c-${k}">${t(a,b)}</label><div class="st"><button data-n="${k}" data-by="-1" aria-label="–1">–</button><input type="number" inputmode="numeric" id="c-${k}" min="${lo}" max="500" value="${c[k]}"><button data-n="${k}" data-by="1" aria-label="+1">+</button></div></div>`).join('')}
+function mileRows(){const c=cfg();$('mrows').innerHTML=[1,2,3,4].map(i=>`<div class="cell ms">${ball(i-1)}<input class="mn" type="number" inputmode="numeric" id="c-m${i}" min="10" max="1000000" value="${c['m'+i]}" aria-label="${ballName(i-1)}, ${t('점수','points')}"><input id="c-g${i}" maxlength="40" autocomplete="off" value="${esc(c['g'+i])}" placeholder="${t('상 이름','Reward')}" aria-label="${ballName(i-1)}, ${t('상 이름','reward')}"></div>`).join('')}
+$('mrows').onchange=e=>{const k=e.target.id.slice(2);if(k[0]==='g')return save('cfg',{[k]:e.target.value.trim()});const c=cfg(),v=[1,2,3,4].map(i=>i===+k[1]?num(e.target.value,10,1e6,c[k]):c['m'+i]),i=+k[1]-1;v[i]=Math.max(i?v[i-1]+1:10,Math.min(i<3?v[i+1]-1:1e6,v[i]));e.target.value=v[i];save('cfg',{[k]:v[i]})};
 function example(){const r=ruleNow(),v=[...new Set([r.from,r.from+1,r.from+Math.ceil(r.max/2),r.goal])].sort((a,b)=>a-b);$('ex').textContent=t('이월 예: ','Carries over: ')+v.map(x=>`${x} → ${carry(x,r)}`).join(', ')}
 function soShow(){const D=compute()[today()];$('c-so').value=D.start;$('sohint').textContent=S.days[today()]?.so!=null?t(`직접 정함 (이월 ${D.auto}점)`,`Set by hand (carried over: ${D.auto})`):t('전날에서 이월된 점수','Carried over from yesterday')}
-function fillCfg(){const c=cfg();$('c-game').value=c.game;$('c-game').placeholder=t('포켓몬 카드게임','the Pokemon card game');$('c-ap').checked=c.ap;$('c-pin').value=c.pin;$('rs').value='';numRows();example();soShow();
+function fillCfg(){const c=cfg();$('c-game').value=c.game;$('c-game').placeholder=t('포켓몬 카드게임','the Pokemon card game');$('c-ap').checked=c.ap;$('c-pin').value=c.pin;$('rs').value='';numRows();mileRows();example();soShow();
   $('bmsg').textContent=store.kind==='remote'?t('점수는 Claude 계정에 저장돼서 로그인한 기기 어디서나 보여요.','Points are saved to your Claude account and show on any device you sign in on.'):t('기록은 이 휴대폰에 계속 남아요. 브라우저 데이터를 지우면 사라지니 가끔 백업을 복사해 두세요.','Records stay on this phone until its browser data is cleared, so copy a backup now and then.')}
 $('gear').onclick=()=>parent(()=>{fillCfg();$('cfg').showModal()});
 $('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){save('cfg',{lang:b.dataset.l});fillCfg()}};
